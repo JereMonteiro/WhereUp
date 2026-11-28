@@ -1,4 +1,5 @@
 {
+  "id": "/WhereUp/",
   "name": "Where Up",
   "short_name": "Where Up",
   "description": "Tudo começa pelo lugar ideal.",
@@ -12,7 +13,7 @@
       "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
