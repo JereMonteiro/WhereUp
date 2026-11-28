@@ -1,0 +1,4200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#E83E73" />
+<title>Where Up — Tudo começa pelo lugar ideal.</title>
+<style>
+  :root {
+    --cream: #FFF8F3;
+    --white: #FFFFFF;
+    --soft: #FDF2EA;
+    --pink: #E83E73;
+    --pink-hover: #D42C61;
+    --pink-light: #FFE6EE;
+    --teal: #02A39B;
+    --teal-hover: #018881;
+    --teal-light: #DFF7F5;
+    --black: #141414;
+    --text: #1E1E1E;
+    --muted: #686868;
+    --line: #ECE0D7;
+    --shadow-card: 0 4px 18px rgba(20, 20, 20, 0.05);
+    --shadow-float: 0 10px 28px rgba(20, 20, 20, 0.10);
+    --shadow-pink: 0 8px 20px rgba(232, 62, 115, 0.25);
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 24px;
+    --r-pill: 999px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* TELA DE LOGIN */
+  #loginScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: linear-gradient(170deg, #FFF8F3 0%, #FFEFF4 58%, #E6F8F7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  #loginScreen.hidden {
+    display: none;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 28px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .logo-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-pink);
+    flex-shrink: 0;
+  }
+
+  .login-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1.1;
+  }
+
+  .login-sub {
+    margin: 3px 0 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .login-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .login-perk {
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .mode-switch {
+    display: flex;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    padding: 4px;
+    margin-bottom: 16px;
+    gap: 4px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .mode-btn.active {
+    background: var(--pink);
+    color: var(--white);
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 5px;
+  }
+
+  .ctrl {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .ctrl:focus {
+    border-color: var(--pink);
+    background: var(--white);
+  }
+
+  .btn-pink {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--r-pill);
+    background: var(--pink);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: var(--shadow-pink);
+  }
+
+  .btn-pink:hover {
+    background: var(--pink-hover);
+  }
+
+  .btn-teal {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: var(--r-pill);
+    background: var(--teal);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(2, 163, 155, 0.22);
+  }
+
+  .btn-teal:hover {
+    background: var(--teal-hover);
+  }
+
+  .btn-soft {
+    padding: 9px 14px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .btn-soft:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: var(--r-pill);
+    background: var(--teal);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(2, 163, 155, 0.22);
+  }
+
+  .btn-maps:hover {
+    background: var(--teal-hover);
+  }
+
+  /* CABEÇALHO SUPERIOR FIXO */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .topbar-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(232, 62, 115, 0.24);
+  }
+
+  .topbar-brand {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1.05;
+  }
+
+  .topbar-slogan {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .city-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .city-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .profile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 4px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    max-width: 132px;
+  }
+
+  .chip-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--teal));
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chip-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--black);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ÁREA PRINCIPAL */
+  .main-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 14px 98px 14px;
+  }
+
+  .page-tab {
+    display: none;
+  }
+
+  .page-tab.active {
+    display: block;
+    animation: fadeUp 0.18s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .hello-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    background: var(--pink-light);
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .hero-h1 {
+    margin: 0 0 8px 0;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+  }
+
+  .hero-h1 span {
+    color: var(--pink);
+  }
+
+  .hero-p {
+    margin: 0 0 14px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .btn-chat-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: var(--r-pill);
+    background: var(--teal);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 5px 14px rgba(2, 163, 155, 0.22);
+  }
+
+  .btn-plan-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    color: var(--black);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 4px 6px 4px 12px;
+    gap: 8px;
+  }
+
+  .search-row:focus-within {
+    border-color: var(--pink);
+    background: var(--white);
+  }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 9px 2px;
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .btn-clear {
+    padding: 6px 11px;
+    border-radius: 11px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  /* CIDADES E CATEGORIAS */
+  .city-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .city-btn {
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .city-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+
+  .cat-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .cat-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-card {
+    min-width: 92px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 11px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .cat-card.active {
+    border-color: var(--pink);
+    background: var(--pink-light);
+  }
+
+  .cat-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .cat-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  /* BANNER MATCH */
+  .match-banner {
+    background: linear-gradient(125deg, var(--pink) 0%, #F25587 100%);
+    color: var(--white);
+    border-radius: var(--r-lg);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow-pink);
+  }
+
+  .match-banner h3 {
+    margin: 0 0 4px 0;
+    font-size: 16.5px;
+    font-weight: 900;
+  }
+
+  .match-banner p {
+    margin: 0;
+    font-size: 12.5px;
+    opacity: 0.96;
+  }
+
+  .btn-match-go {
+    background: var(--white);
+    color: var(--pink);
+    padding: 10px 15px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+
+  /* SEÇÃO E ORDENAÇÃO */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .sec-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sort-sel {
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--black);
+    outline: none;
+  }
+
+  .badge-count {
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  /* CARDS DE LOCAIS */
+  .cards-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .place-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .place-photo {
+    position: relative;
+    height: 196px;
+    background: var(--soft);
+    cursor: pointer;
+  }
+
+  .place-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .partner-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: var(--pink);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  }
+
+  .partner-tag.pro {
+    background: var(--teal);
+  }
+
+  .partner-tag.destaque {
+    background: var(--black);
+  }
+
+  .heart-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--pink);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+  }
+
+  .coupon-chip-img {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: rgba(20, 20, 20, 0.84);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .open-chip-img {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--teal);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .place-body {
+    padding: 14px 16px 16px 16px;
+  }
+
+  .place-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .place-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--black);
+    cursor: pointer;
+  }
+
+  .place-score {
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--black);
+    white-space: nowrap;
+  }
+
+  .place-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .place-desc {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .pills-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pill-price {
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--pink-light);
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .pill-attr {
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-detail {
+    flex: 1;
+    min-width: 135px;
+    padding: 9px 12px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .btn-to-chat {
+    flex: 1;
+    min-width: 130px;
+    padding: 9px 12px;
+    border-radius: var(--r-pill);
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  /* PAINÉIS GERAIS */
+  .panel {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .step-lbl {
+    margin: 0 0 9px 0;
+    font-size: 14.5px;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .chips-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .opt-chip {
+    padding: 9px 14px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .opt-chip.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  .group-match-box {
+    border: 1.5px dashed var(--teal);
+    background: #F3FCFB;
+    border-radius: var(--r-md);
+    padding: 14px;
+  }
+
+  .group-match-box h4 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    font-weight: 900;
+    color: #016963;
+  }
+
+  .group-match-box p {
+    margin: 0 0 12px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .btn-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* CHAT APRIMORADO (TURMA + PESSOAS INDIVIDUAIS) */
+  .chat-shell {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-float);
+  }
+
+  .chat-top {
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFFFFF 55%, #EFFBF9 100%);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .chat-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .chat-logo-mini {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(232, 62, 115, 0.22);
+  }
+
+  .chat-online-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 10.5px;
+    font-weight: 900;
+    margin-left: 6px;
+  }
+
+  .chat-contacts-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    background: #FFFDFB;
+    border-bottom: 1px solid #EFE4DC;
+    scrollbar-width: none;
+  }
+
+  .chat-contacts-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--black);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .contact-pill.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  .contact-mini-av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 10px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-pill.active .contact-mini-av {
+    background: rgba(255,255,255,0.25);
+    color: var(--white);
+  }
+
+  .dm-context-banner {
+    padding: 8px 14px;
+    background: #F4FCFB;
+    border-bottom: 1px solid #DDF2F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #016963;
+    font-weight: 700;
+  }
+
+  .chat-quick-bar {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 9px 14px;
+    background: var(--white);
+    border-bottom: 1px solid #F2E8E1;
+    scrollbar-width: none;
+  }
+
+  .chat-quick-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-chip {
+    padding: 6px 11px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--black);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .quick-chip:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .chat-feed {
+    padding: 16px 14px;
+    max-height: 410px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(180deg, #FFF8F3 0%, #FDF2EA 100%);
+  }
+
+  .msg-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .msg-row.me {
+    flex-direction: row-reverse;
+  }
+
+  .msg-av {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 10.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #BCEAE7;
+  }
+
+  .msg-row.me .msg-av {
+    background: var(--pink-light);
+    color: var(--pink);
+    border-color: #F7C2D3;
+  }
+
+  .msg-card {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    border-bottom-left-radius: 6px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(20, 20, 20, 0.04);
+  }
+
+  .msg-row.me .msg-card {
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 6px;
+    background: var(--pink-light);
+    border-color: #F8C4D5;
+  }
+
+  .msg-who {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--pink);
+    margin-bottom: 3px;
+  }
+
+  .msg-row.me .msg-who {
+    color: var(--teal-hover);
+  }
+
+  .msg-hour {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 5px;
+    font-weight: 700;
+  }
+
+  .msg-place-card {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    font-size: 12px;
+  }
+
+  .msg-place-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 2px;
+  }
+
+  .msg-place-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .msg-place-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 11px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  /* CUPONS */
+  .coupon-item {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .coupon-code {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--pink-light);
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  /* PERFIL & PERSONALIZAÇÃO DETALHADA */
+  .prof-banner {
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFF8F3 52%, #EFFBF9 100%);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .prof-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .prof-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--teal));
+    color: var(--white);
+    font-size: 23px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(232, 62, 115, 0.22);
+  }
+
+  .plan-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--teal-light);
+    color: #016963;
+    font-size: 11.5px;
+    font-weight: 900;
+    margin-top: 5px;
+  }
+
+  .prof-summary-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .pref-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .stats-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-tile {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-v {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 1.1;
+  }
+
+  .stat-k {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .custom-section {
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
+  .custom-sec-title {
+    margin: 0 0 3px 0;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .custom-sec-sub {
+    margin: 0 0 11px 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .avatar-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .av-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--line);
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .av-btn.active {
+    border-color: var(--pink);
+    background: var(--pink-light);
+    color: var(--pink);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 8px;
+  }
+
+  .toggle-row strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .toggle-row span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .toggle-check {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--pink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 600px) {
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .subnav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .subnav-btn {
+    padding: 7px 13px;
+    border-radius: var(--r-pill);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .subnav-btn.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .plan-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .plan-card {
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .plan-card.hot {
+    background: #FFFDFC;
+    border-color: var(--pink);
+  }
+
+  .plan-price {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--black);
+  }
+
+  .tbl-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    margin-top: 10px;
+  }
+
+  table.info-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  table.info-tbl th {
+    background: var(--cream);
+    color: var(--black);
+    font-weight: 900;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.info-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #F3EAE4;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .partner-box {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .swot-2x2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .swot-2x2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .swot-cell {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .swot-cell h5 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .swot-cell ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .swot-cell li {
+    margin-bottom: 4px;
+  }
+
+  /* PAINEL RICO DO LOCAL, ABAS INTERNAS, AVALIAÇÕES & ROTA GOOGLE MAPS */
+  .venue-showcase {
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFFFFF 55%, #EFFBF9 100%);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .venue-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .detail-tabs-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px;
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .detail-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dtab-btn {
+    flex: 1;
+    min-width: 96px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .dtab-btn.active {
+    background: var(--white);
+    color: var(--pink);
+    box-shadow: 0 2px 8px rgba(20, 20, 20, 0.06);
+  }
+
+  .detail-section-box {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+
+  .menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #E8DBD1;
+    font-size: 12.5px;
+  }
+
+  .menu-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .review-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .route-box {
+    background: #F2FCFB;
+    border: 1.5px solid var(--teal);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .route-box-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .route-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    background: var(--teal);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+
+  .route-address {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .route-tip {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0 0 10px 0;
+  }
+
+  .route-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* BOTTOM BAR */
+  .bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 980;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px 10px 4px;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .nav-item.active {
+    color: var(--pink);
+    font-weight: 900;
+  }
+
+  /* MODAL & TOAST */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 20, 20, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .modal-bg.open {
+    display: flex;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 520px;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow-float);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-x {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cream);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 3500;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: var(--r-pill);
+    font-size: 12.5px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN / CADASTRO -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="brand-row">
+      <div class="logo-badge">
+        <svg width="32" height="32" viewBox="0 0 120 120">
+          <path d="M22 46 L36 86 L56 54 L76 86 L92 44" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M90 16 C78 16 69 25 69 37 C69 52 90 71 90 71 C90 71 111 52 111 37 C111 25 102 16 90 16 Z" fill="#02A39B" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="90" cy="36" r="7" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="login-title">Where Up</h1>
+        <p class="login-sub">Tudo começa pelo lugar ideal.</p>
+      </div>
+    </div>
+
+    <div class="login-perks">
+      <span class="login-perk">📍 Guará &amp; Aparecida</span>
+      <span class="login-perk">🎟️ Cupons Locais</span>
+      <span class="login-perk">🗺️ Rota Google Maps</span>
+      <span class="login-perk">💬 Chat Turma &amp; DM</span>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnModeLogin" onclick="setAuthMode('login')">Entrar</button>
+      <button type="button" class="mode-btn" id="btnModeSignup" onclick="setAuthMode('signup')">Criar conta</button>
+    </div>
+
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div class="field" id="signupNameField" style="display:none;">
+        <label for="authNameInput">Nome ou apelido</label>
+        <input id="authNameInput" type="text" class="ctrl" placeholder="Ex.: Jeremias" />
+      </div>
+      <div class="field">
+        <label for="authEmailInput">E-mail</label>
+        <input id="authEmailInput" type="email" class="ctrl" value="jeremias@whereup.com.br" required />
+      </div>
+      <div class="field">
+        <label for="authPassInput">Senha</label>
+        <input id="authPassInput" type="password" class="ctrl" value="123456" required />
+      </div>
+      <div class="field" id="signupCityField" style="display:none;">
+        <label for="authCitySelect">Cidade base</label>
+        <select id="authCitySelect" class="ctrl">
+          <option value="Guará & Aparecida">Guará &amp; Aparecida</option>
+          <option value="Guaratinguetá">Guaratinguetá</option>
+          <option value="Aparecida">Aparecida</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-pink" id="authSubmitBtn">Entrar no Where Up</button>
+    </form>
+
+    <div style="margin-top:10px;">
+      <button type="button" class="btn-teal" onclick="quickEnter()">Entrar rápido como Jeremias (Guará &amp; Aparecida)</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="topbar-logo" onclick="openTab('explorar')" title="Where Up">
+      <svg width="24" height="24" viewBox="0 0 120 120">
+        <path d="M22 46 L36 86 L56 54 L76 86 L92 44" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M90 16 C78 16 69 25 69 37 C69 52 90 71 90 71 C90 71 111 52 111 37 C111 25 102 16 90 16 Z" fill="#02A39B" stroke="#FFFFFF" stroke-width="4"/>
+        <circle cx="90" cy="36" r="7" fill="#FFFFFF"/>
+      </svg>
+    </button>
+    <div style="min-width:0;">
+      <div class="topbar-brand">Where Up</div>
+      <div class="topbar-slogan">Tudo começa pelo lugar ideal.</div>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="city-tag">
+      <span class="city-dot"></span>
+      <span id="topCityLabel">Todas</span>
+    </div>
+    <button type="button" class="profile-chip" onclick="openTab('perfil')">
+      <span class="chip-avatar" id="topAvatar">JE</span>
+      <span class="chip-name" id="topUserName">Jeremias</span>
+    </button>
+  </div>
+</header>
+
+<!-- CONTEÚDO -->
+<main class="main-wrap">
+
+  <!-- EXPLORAR -->
+  <section id="tab-explorar" class="page-tab active">
+    <div class="hero-card">
+      <div class="hello-pill" id="heroHello">Olá, Jeremias!</div>
+      <h1 class="hero-h1">Descubra os melhores lugares de <span>Guaratinguetá e Aparecida</span></h1>
+      <p class="hero-p">Lugares verificados com fotos, valores por pessoa, cardápios, avaliações, horários, cupons, rota no Google Maps e chat em grupo ou individual.</p>
+
+      <div class="hero-btns">
+        <button type="button" class="btn-chat-cta" onclick="openTab('chat')">💬 Abrir Chat (Turma &amp; Pessoas)</button>
+        <button type="button" class="btn-plan-cta" onclick="goToBusinessSection()">📊 Planos, Valores &amp; Plano de Negócio</button>
+      </div>
+
+      <div class="search-row">
+        <span style="color:var(--pink);font-weight:900;">🔍</span>
+        <input id="searchInput" type="text" class="search-input" placeholder="Pesquise pelo nome do lugar, bairro ou prato..." oninput="renderExplore()" />
+        <button type="button" class="btn-clear" onclick="resetExploreFilters()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="city-bar">
+      <button type="button" class="city-btn active" data-city="Todas" onclick="chooseCity('Todas')">Todas (Guará &amp; Aparecida)</button>
+      <button type="button" class="city-btn" data-city="Guaratinguetá" onclick="chooseCity('Guaratinguetá')">📍 Guaratinguetá</button>
+      <button type="button" class="city-btn" data-city="Aparecida" onclick="chooseCity('Aparecida')">📍 Aparecida</button>
+    </div>
+
+    <div class="cat-strip">
+      <button type="button" class="cat-card active" data-cat="Todas" onclick="chooseCategory('Todas')">
+        <span class="cat-icon-circle">✨</span>
+        <span class="cat-name">Todos</span>
+      </button>
+      <button type="button" class="cat-card" data-cat="Restaurantes" onclick="chooseCategory('Restaurantes')">
+        <span class="cat-icon-circle">🍽️</span>
+        <span class="cat-name">Restaurantes</span>
+      </button>
+      <button type="button" class="cat-card" data-cat="Cafés" onclick="chooseCategory('Cafés')">
+        <span class="cat-icon-circle">☕</span>
+        <span class="cat-name">Cafés</span>
+      </button>
+      <button type="button" class="cat-card" data-cat="Lazer" onclick="chooseCategory('Lazer')">
+        <span class="cat-icon-circle">🎵</span>
+        <span class="cat-name">Lazer</span>
+      </button>
+      <button type="button" class="cat-card" data-cat="Passeios" onclick="chooseCategory('Passeios')">
+        <span class="cat-icon-circle">🌲</span>
+        <span class="cat-name">Passeios</span>
+      </button>
+    </div>
+
+    <div class="match-banner">
+      <div>
+        <h3>Saia da indecisão hoje!</h3>
+        <p>Combine companhia, orçamento e ambiente ou sorteie um Match Compartilhado.</p>
+      </div>
+      <button type="button" class="btn-match-go" onclick="openTab('match')">Match →</button>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">Lugares verificados na região</h2>
+      <div class="sec-right">
+        <select id="sortSelect" class="sort-sel" onchange="renderExplore()">
+          <option value="destaques">Destaques</option>
+          <option value="avaliacao">Maior avaliação ★</option>
+          <option value="preco_asc">Menor valor/pessoa</option>
+          <option value="preco_desc">Maior valor/pessoa</option>
+          <option value="distancia">Mais próximos (km)</option>
+        </select>
+        <span class="badge-count" id="exploreCount">32 opções</span>
+      </div>
+    </div>
+
+    <div class="cards-col" id="exploreList"></div>
+  </section>
+
+  <!-- MATCH -->
+  <section id="tab-match" class="page-tab">
+    <div class="panel">
+      <h2 class="sec-title" style="margin-bottom:4px;">Match Inteligente Where Up</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 15px 0;">Escolha companhia, faixa de orçamento por pessoa e clima para achar o rolê perfeito ou sortear no grupo.</p>
+
+      <h3 class="step-lbl">1. Com quem você vai?</h3>
+      <div class="chips-box" id="chipsCompany">
+        <button type="button" class="opt-chip active" data-val="Qualquer companhia" onclick="pickMatch('company', this)">Qualquer companhia</button>
+        <button type="button" class="opt-chip" data-val="Amigos" onclick="pickMatch('company', this)">🍻 Amigos</button>
+        <button type="button" class="opt-chip" data-val="Casal" onclick="pickMatch('company', this)">💕 Casal</button>
+        <button type="button" class="opt-chip" data-val="Família" onclick="pickMatch('company', this)">👨‍👩‍👧‍👦 Família</button>
+      </div>
+
+      <h3 class="step-lbl">2. Qual o orçamento por pessoa?</h3>
+      <div class="chips-box" id="chipsBudget">
+        <button type="button" class="opt-chip active" data-val="Todos" onclick="pickMatch('budget', this)">Todos</button>
+        <button type="button" class="opt-chip" data-val="Econômico" onclick="pickMatch('budget', this)">$ Econômico (até R$ 35)</button>
+        <button type="button" class="opt-chip" data-val="Moderado" onclick="pickMatch('budget', this)">$$ Moderado (R$ 35–75)</button>
+        <button type="button" class="opt-chip" data-val="Especial" onclick="pickMatch('budget', this)">$$$ Especial (+R$ 75)</button>
+      </div>
+
+      <h3 class="step-lbl">3. Qual clima / ambiente você quer?</h3>
+      <div class="chips-box" id="chipsVibe">
+        <button type="button" class="opt-chip active" data-val="Qualquer clima" onclick="pickMatch('vibe', this)">Qualquer clima</button>
+        <button type="button" class="opt-chip" data-val="Aconchegante" onclick="pickMatch('vibe', this)">☕ Aconchegante</button>
+        <button type="button" class="opt-chip" data-val="Agitado / Música" onclick="pickMatch('vibe', this)">🎶 Agitado / Música</button>
+        <button type="button" class="opt-chip" data-val="Ar Livre / Vista" onclick="pickMatch('vibe', this)">🌿 Ar Livre / Vista</button>
+        <button type="button" class="opt-chip" data-val="Gastronômico" onclick="pickMatch('vibe', this)">🍷 Gastronômico</button>
+      </div>
+
+      <div class="group-match-box">
+        <h4>🎲 Match Compartilhado em Grupo</h4>
+        <p>Sorteia o lugar ideal ou envia a lista direto para o Chat do Where Up!</p>
+        <div class="btn-pair">
+          <button type="button" class="btn-chat-cta" style="flex:1;justify-content:center;" onclick="drawMatch()">🎲 Sortear Rolê</button>
+          <button type="button" class="btn-pink" style="flex:1;" onclick="sendMatchToChat()">💬 Mandar no Chat</button>
+        </div>
+        <div id="drawBox" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h3 class="sec-title">Resultados do Match (<span id="matchCount">0</span>)</h3>
+    </div>
+    <div class="cards-col" id="matchList"></div>
+  </section>
+
+  <!-- CHAT (TURMA + CONVERSAS INDIVIDUAIS) -->
+  <section id="tab-chat" class="page-tab">
+    <div class="chat-shell">
+      <div class="chat-top">
+        <div class="chat-brand-wrap">
+          <div class="chat-logo-mini">
+            <svg width="22" height="22" viewBox="0 0 120 120">
+              <path d="M22 46 L36 86 L56 54 L76 86 L92 44" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 16 C78 16 69 25 69 37 C69 52 90 71 90 71 C90 71 111 52 111 37 C111 25 102 16 90 16 Z" fill="#02A39B" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="90" cy="36" r="7" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+              <h2 class="sec-title" id="chatThreadTitle" style="font-size:15.5px;">Where Up · Chat da Turma</h2>
+              <span class="chat-online-pill" id="chatThreadBadge">● Grupo</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);" id="chatThreadSub">Combine lugares, valores, rotas no Maps e cupons juntos</div>
+          </div>
+        </div>
+        <button type="button" class="btn-soft" onclick="resetCurrentChatThread()">Reiniciar</button>
+      </div>
+
+      <!-- SELETOR DE CONVERSA: TURMA OU PESSOA INDIVIDUAL -->
+      <div class="chat-contacts-bar" id="chatContactsBar">
+        <button type="button" class="contact-pill active" data-thread="turma" onclick="selectChatThread('turma')">
+          <span class="contact-mini-av">WU</span>
+          <span>Turma</span>
+        </button>
+        <button type="button" class="contact-pill" data-thread="luiza" onclick="selectChatThread('luiza')">
+          <span class="contact-mini-av">LZ</span>
+          <span>Luiza</span>
+        </button>
+        <button type="button" class="contact-pill" data-thread="miguel" onclick="selectChatThread('miguel')">
+          <span class="contact-mini-av">MG</span>
+          <span>Miguel</span>
+        </button>
+        <button type="button" class="contact-pill" data-thread="julia" onclick="selectChatThread('julia')">
+          <span class="contact-mini-av">JL</span>
+          <span>Julia</span>
+        </button>
+        <button type="button" class="contact-pill" data-thread="rayssa" onclick="selectChatThread('rayssa')">
+          <span class="contact-mini-av">RY</span>
+          <span>Rayssa</span>
+        </button>
+      </div>
+
+      <div class="dm-context-banner" id="chatContextBanner">
+        <span>💬 Chat em grupo com a turma de Guaratinguetá &amp; Aparecida.</span>
+      </div>
+
+      <div class="chat-quick-bar">
+        <button type="button" class="quick-chip" onclick="insertQuickPhrase('Bora fechar esse lugar hoje?')">📍 Bora fechar hoje?</button>
+        <button type="button" class="quick-chip" onclick="insertQuickPhrase('Qual o valor médio por pessoa e tem cupom?')">🎟️ Valor e cupom?</button>
+        <button type="button" class="quick-chip" onclick="insertQuickPhrase('Mandei a rota no Google Maps pra gente ir junto!')">🗺️ Rota no Maps</button>
+        <button type="button" class="quick-chip" onclick="shareFeaturedPlaceToChat()">✨ Sugerir Café da Praça</button>
+      </div>
+
+      <div class="chat-feed" id="chatFeed"></div>
+
+      <form class="chat-form" onsubmit="postChat(event)">
+        <input id="chatInput" type="text" class="ctrl" style="background:var(--cream);" placeholder="Escreva uma mensagem ou ideia de rolê..." required />
+        <button type="submit" class="btn-pink" style="width:auto;padding:10px 16px;">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CUPONS -->
+  <section id="tab-cupons" class="page-tab">
+    <div class="panel">
+      <h2 class="sec-title" style="margin-bottom:4px;">Cupons &amp; Benefícios Locais</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0;">Benefícios de primeira visita e campanhas com estabelecimentos de Guaratinguetá e Aparecida.</p>
+    </div>
+    <div id="couponsList"></div>
+  </section>
+
+  <!-- SALVOS -->
+  <section id="tab-salvos" class="page-tab">
+    <div class="panel">
+      <h2 class="sec-title" style="margin-bottom:4px;">Lugares Salvos</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0;">Seus lugares favoritos salvos para consultar quando quiser.</p>
+    </div>
+    <div class="cards-col" id="savedList"></div>
+  </section>
+
+  <!-- PERFIL & PLANO DE NEGÓCIO -->
+  <section id="tab-perfil" class="page-tab">
+    <div class="panel">
+      <div class="prof-banner">
+        <div class="prof-head">
+          <div class="prof-avatar" id="profAvatar">JE</div>
+          <div>
+            <h2 class="sec-title" id="profName" style="font-size:20px;">Jeremias</h2>
+            <p style="font-size:13px;color:var(--muted);margin:2px 0 0 0;" id="profBio">Explorando o melhor de Guará &amp; Aparecida ✨</p>
+            <span class="plan-tag" id="profPlanTag">Plano Gratuito Ativo (R$ 0,00)</span>
+          </div>
+        </div>
+
+        <div class="prof-summary-strip" id="profSummaryStrip">
+          <span class="pref-pill" id="sumCity">📍 Guará &amp; Aparecida</span>
+          <span class="pref-pill" id="sumCompany">🍻 Amigos</span>
+          <span class="pref-pill" id="sumBudget">💰 Flexível (Todos)</span>
+          <span class="pref-pill" id="sumVibe">✨ Qualquer clima</span>
+          <span class="pref-pill" id="sumFavs">❤️ Restaurantes · Cafés</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" class="btn-soft" onclick="applyProfilePrefsToMatch()">✨ Usar preferências no Match</button>
+        <button type="button" class="btn-soft" onclick="resetProfile()">Restaurar padrão</button>
+        <button type="button" class="btn-soft" onclick="logout()">Sair da conta</button>
+      </div>
+
+      <div class="stats-4">
+        <div class="stat-tile">
+          <div class="stat-v" id="stFav">0</div>
+          <div class="stat-k">Favoritos</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-v" id="stCoup">4</div>
+          <div class="stat-k">Cupons Ativos</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-v" id="stShared">4</div>
+          <div class="stat-k">Compartilhados</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-v" id="stRev">0</div>
+          <div class="stat-k">Avaliações</div>
+        </div>
+      </div>
+
+      <h3 class="sec-title" style="font-size:17px;margin-bottom:10px;">✏️ Personalizar Perfil do Explorador</h3>
+
+      <form onsubmit="saveProfile(event)">
+        <div class="custom-section">
+          <h4 class="custom-sec-title">1. Identidade &amp; Avatar</h4>
+          <p class="custom-sec-sub">Escolha seu avatar, nome de exibição, apelido no chat e frase de perfil.</p>
+
+          <div class="avatar-list" id="avatarPicker">
+            <button type="button" class="av-btn active" data-av="JE" onclick="chooseAvatar('JE', this)">JE</button>
+            <button type="button" class="av-btn" data-av="😎" onclick="chooseAvatar('😎', this)">😎</button>
+            <button type="button" class="av-btn" data-av="🍕" onclick="chooseAvatar('🍕', this)">🍕</button>
+            <button type="button" class="av-btn" data-av="☕" onclick="chooseAvatar('☕', this)">☕</button>
+            <button type="button" class="av-btn" data-av="🎸" onclick="chooseAvatar('🎸', this)">🎸</button>
+            <button type="button" class="av-btn" data-av="🌿" onclick="chooseAvatar('🌿', this)">🌿</button>
+            <button type="button" class="av-btn" data-av="🚀" onclick="chooseAvatar('🚀', this)">🚀</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label for="inName">Nome de Exibição</label>
+              <input id="inName" type="text" class="ctrl" required />
+            </div>
+            <div class="field">
+              <label for="inNickname">Apelido na Turma (Chat)</label>
+              <input id="inNickname" type="text" class="ctrl" placeholder="Ex.: Jeremias · Finanças" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="inBio">Frase / Bio do Explorador</label>
+            <input id="inBio" type="text" class="ctrl" maxlength="120" />
+          </div>
+        </div>
+
+        <div class="custom-section">
+          <h4 class="custom-sec-title">2. Estilo de Rolê, Orçamento &amp; Clima</h4>
+          <p class="custom-sec-sub">Defina seu ponto de partida, companhia, faixa de valor por pessoa e clima preferido.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="inCity">Cidade Base</label>
+              <select id="inCity" class="ctrl">
+                <option value="Guará & Aparecida">Guará &amp; Aparecida</option>
+                <option value="Guaratinguetá">Guaratinguetá</option>
+                <option value="Aparecida">Aparecida</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inOrigin">Ponto de Partida Padrão (Rota / Maps)</label>
+              <select id="inOrigin" class="ctrl">
+                <option value="Centro, Guaratinguetá - SP">Centro, Guaratinguetá - SP</option>
+                <option value="Portal das Colinas, Guaratinguetá - SP">Portal das Colinas, Guaratinguetá - SP</option>
+                <option value="Pedregulho, Guaratinguetá - SP">Pedregulho, Guaratinguetá - SP</option>
+                <option value="Centro, Aparecida - SP">Centro, Aparecida - SP</option>
+                <option value="Itaguaçu, Aparecida - SP">Itaguaçu, Aparecida - SP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="inBudget">Orçamento Habitual</label>
+              <select id="inBudget" class="ctrl">
+                <option value="Flexível (Todos)">Flexível (Todos)</option>
+                <option value="Econômico (até R$ 35)">Econômico (até R$ 35)</option>
+                <option value="Moderado (R$ 35–75)">Moderado (R$ 35–75)</option>
+                <option value="Especial (+R$ 75)">Especial (+R$ 75)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inCompany">Companhia Frequente</label>
+              <select id="inCompany" class="ctrl">
+                <option value="Amigos">🍻 Amigos</option>
+                <option value="Casal">💕 Casal</option>
+                <option value="Família">👨‍👩‍👧‍👦 Família</option>
+                <option value="Qualquer companhia">Qualquer companhia</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inVibe">Clima / Ambiente Favorito</label>
+            <select id="inVibe" class="ctrl">
+              <option value="Qualquer clima">Qualquer clima</option>
+              <option value="Aconchegante">☕ Aconchegante</option>
+              <option value="Agitado / Música">🎶 Agitado / Música</option>
+              <option value="Ar Livre / Vista">🌿 Ar Livre / Vista</option>
+              <option value="Gastronômico">🍷 Gastronômico</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>Categorias Favoritas</label>
+            <div class="chips-box" id="favCatBox" style="margin-bottom:0;">
+              <button type="button" class="opt-chip active" data-fcat="Restaurantes" onclick="this.classList.toggle('active')">🍽️ Restaurantes</button>
+              <button type="button" class="opt-chip active" data-fcat="Cafés" onclick="this.classList.toggle('active')">☕ Cafés</button>
+              <button type="button" class="opt-chip" data-fcat="Lazer" onclick="this.classList.toggle('active')">🎵 Lazer</button>
+              <button type="button" class="opt-chip" data-fcat="Passeios" onclick="this.classList.toggle('active')">🌲 Passeios</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-section">
+          <h4 class="custom-sec-title">3. Preferências de Experiência &amp; Cupons</h4>
+          <p class="custom-sec-sub">Ajuste como o Where Up destaca ofertas, rotas e combinações para você.</p>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Priorizar cupons e descontos locais</strong>
+              <span>Destaca benefícios em cafeterias, restaurantes e passeios da região</span>
+            </div>
+            <input type="checkbox" class="toggle-check" id="prefCoupons" checked />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <strong>Mostrar rota rápida no Google Maps</strong>
+              <span>Inclui endereço completo e link direto de rota ao abrir o painel do local</span>
+            </div>
+            <input type="checkbox" class="toggle-check" id="prefMaps" checked />
+          </label>
+
+          <label class="toggle-row" style="margin-bottom:0;">
+            <div>
+              <strong>Sugestões de rolê compartilhado em grupo</strong>
+              <span>Facilita enviar sorteios e opções direto para o Chat da turma</span>
+            </div>
+            <input type="checkbox" class="toggle-check" id="prefGroup" checked />
+          </label>
+        </div>
+
+        <button type="submit" class="btn-teal">💾 Salvar Personalização Completa</button>
+      </form>
+    </div>
+
+    <!-- PLANOS, VALORES & PLANO DE NEGÓCIO -->
+    <div class="panel" id="businessSection">
+      <h2 class="sec-title">Tabela Oficial de Preços, Planos &amp; Plano de Negócio</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:3px 0 0 0;">Where Up · Sociedade Empresária Limitada (LTDA) · Guaratinguetá-SP · whereup@gmail.com</p>
+
+      <div class="subnav-pills">
+        <button type="button" class="subnav-btn active" onclick="openBizSub('planos', this)">Planos &amp; Valores</button>
+        <button type="button" class="subnav-btn" onclick="openBizSub('pesquisa', this)">Pesquisa &amp; Mercado</button>
+        <button type="button" class="subnav-btn" onclick="openBizSub('financeiro', this)">Financeiro (6 Meses)</button>
+        <button type="button" class="subnav-btn" onclick="openBizSub('socios', this)">Sócios &amp; SWOT</button>
+      </div>
+
+      <div id="biz-planos">
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div>
+              <span class="pill-attr">B2C · Usuário</span>
+              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Plano Gratuito</h3>
+              <div class="plan-price">R$ 0,00</div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Acesso essencial gratuito em Guaratinguetá e Aparecida, filtros, favoritos, chat e cupons.</p>
+            </div>
+            <button type="button" class="btn-soft" onclick="setPlan('Gratuito', 'R$ 0,00')">Ativar Gratuito</button>
+          </div>
+
+          <div class="plan-card hot">
+            <div>
+              <span class="pill-price">B2C · Usuário</span>
+              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Premium Mensal</h3>
+              <div class="plan-price">R$ 9,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Recursos adicionais para usuários (faixa de R$ 6 a R$ 10 escolhida na pesquisa).</p>
+            </div>
+            <button type="button" class="btn-pink" onclick="openPay('Premium Mensal', 'R$ 9,90/mês')">Assinar R$ 9,90/mês</button>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <span class="pill-attr">B2B · Estabelecimento</span>
+              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Pro</h3>
+              <div class="plan-price">R$ 39,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Divulgação comercial, perfil completo e campanhas com estabelecimentos locais.</p>
+            </div>
+            <button type="button" class="btn-teal" onclick="openPay('Estabelecimentos Pro', 'R$ 39,90/mês')">Contratar R$ 39,90/mês</button>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <span class="pill-price">B2B · Estabelecimento</span>
+              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Destaque</h3>
+              <div class="plan-price">R$ 59,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Destaque ampliado, visibilidade regional e ações promocionais em períodos específicos.</p>
+            </div>
+            <button type="button" class="btn-pink" onclick="openPay('Estabelecimentos Destaque', 'R$ 59,90/mês')">Contratar R$ 59,90/mês</button>
+          </div>
+        </div>
+
+        <div class="plan-card" style="margin-top:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <span class="pill-attr">B2B · Avulsa</span>
+              <h3 style="margin:4px 0 2px 0;font-size:15px;font-weight:900;">Campanhas Publicitárias Avulsas</h3>
+              <p style="font-size:12px;color:var(--muted);margin:0;">Ação promocional pontual sem assinatura mensal · <strong>R$ 60,00/contratação</strong>.</p>
+            </div>
+            <button type="button" class="btn-teal" style="width:auto;padding:9px 16px;" onclick="openPay('Campanha Publicitária Avulsa', 'R$ 60,00/contratação')">Contratar R$ 60,00</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="biz-pesquisa" style="display:none;">
+        <p style="font-size:12.5px;margin-top:0;">
+          Pesquisa exploratória (10 a 24 de agosto de 2026) com 33 respostas (32 participantes citados na etapa de coleta), quando o projeto ainda se chamava <em>Date</em> e evoluiu para <strong>Where Up</strong> em <strong>Guaratinguetá e Aparecida</strong> (em vez de Campinas), público de 18 a 40 anos e meta de 20 a 50 estabelecimentos verificados.
+        </p>
+        <div class="tbl-wrap">
+          <table class="info-tbl">
+            <thead><tr><th>Dado / Indicador</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>Idade de 18 a 21 anos</td><td><strong>75,8%</strong></td></tr>
+              <tr><td>Saem com amigos / com familiares</td><td><strong>45,5%</strong> (amigos) · <strong>36,4%</strong> (familiares)</td></tr>
+              <tr><td>Restaurantes como lugar preferido / uso amigos e família</td><td><strong>24,2%</strong> preferido · <strong>27,3%</strong> amigos · <strong>24,2%</strong> família</td></tr>
+              <tr><td>Valorizam qualidade, preço e ambiente</td><td><strong>42,4%</strong> qualidade · <strong>24,2%</strong> preço · <strong>21,2%</strong> ambiente</td></tr>
+              <tr><td>Usariam o app / preferência compartilhada</td><td><strong>78,8%</strong> usariam · <strong>69,7%</strong> compartilhada</td></tr>
+              <tr><td>Disposição a pagar / faixa R$ 6–10</td><td><strong>72,7%</strong> talvez (<strong>36,4%</strong> R$ 6–10) · <strong>30,3%</strong> não pagariam</td></tr>
+              <tr><td>Internet no Brasil (IBGE 2025) e Alimentação fora (Abrasel 2025)</td><td><strong>90,5%</strong> (~168,7 mi; &gt;96% entre 20–39 anos) · <strong>~R$ 495 bi</strong></td></tr>
+              <tr><td>Estabelecimentos (jul/2026)</td><td><strong>42%</strong> lucro · <strong>37%</strong> equilíbrio · <strong>20%</strong> prejuízo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="biz-financeiro" style="display:none;">
+        <p style="font-size:12.5px;margin-top:0;">
+          <strong>Mês 0 (Investimento Inicial):</strong> R$ 45.269,47 · <strong>Capital de Giro (Meses 1–6):</strong> R$ 32.418,59 (inclui R$ 11.557,32 de financiamentos) · <strong>Capital Total Necessário:</strong> <strong>R$ 77.688,06</strong> (com +10% no capital de giro: <strong>R$ 80.929,92</strong>).
+        </p>
+        <div class="tbl-wrap">
+          <table class="info-tbl">
+            <thead><tr><th>Categoria (Mês 0)</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Tecnologia e equipamentos</td><td>R$ 25.140,31</td></tr>
+              <tr><td>Instalações e adequações</td><td>R$ 5.984,05</td></tr>
+              <tr><td>Legalização e lançamento</td><td>R$ 5.550,00</td></tr>
+              <tr><td>Mobiliário</td><td>R$ 4.910,90</td></tr>
+              <tr><td>Copa e materiais</td><td>R$ 2.574,21</td></tr>
+              <tr><td>Marketing inicial</td><td>R$ 1.110,00</td></tr>
+              <tr><td><strong>Total Mês 0</strong></td><td><strong>R$ 45.269,47</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="info-tbl">
+            <thead><tr><th>Mês</th><th>Despesas</th><th>Receitas</th><th>Saldo</th><th>Acumulado</th><th>Reserva</th></tr></thead>
+            <tbody>
+              <tr><td>Mês 1</td><td>R$ 6.780,94</td><td>R$ 129,30</td><td>-R$ 6.651,64</td><td>R$ 6.651,64</td><td>R$ 25.766,95</td></tr>
+              <tr><td>Mês 2</td><td>R$ 7.068,70</td><td>R$ 726,60</td><td>-R$ 6.342,10</td><td>R$ 12.993,74</td><td>R$ 19.424,85</td></tr>
+              <tr><td>Mês 3</td><td>R$ 7.469,54</td><td>R$ 2.051,60</td><td>-R$ 5.417,94</td><td>R$ 18.411,68</td><td>R$ 14.006,91</td></tr>
+              <tr><td>Mês 4</td><td>R$ 10.446,60</td><td>R$ 4.016,50</td><td>-R$ 6.430,10</td><td>R$ 24.841,78</td><td>R$ 7.576,81</td></tr>
+              <tr><td>Mês 5</td><td>R$ 11.064,49</td><td>R$ 6.598,60</td><td>-R$ 4.465,89</td><td>R$ 29.307,67</td><td>R$ 3.110,92</td></tr>
+              <tr><td>Mês 6</td><td>R$ 11.724,42</td><td>R$ 8.613,50</td><td>-R$ 3.110,92</td><td>R$ 32.418,59</td><td>R$ 0,00</td></tr>
+              <tr><td><strong>Total 6M</strong></td><td><strong>R$ 54.554,69</strong></td><td><strong>R$ 22.136,10</strong></td><td><strong>-R$ 32.418,59</strong></td><td><strong>R$ 32.418,59</strong></td><td><strong>R$ 0,00</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="biz-socios" style="display:none;">
+        <p style="font-size:12.5px;margin-top:0;">
+          <strong>Valores:</strong> Conexão Humana · Qualidade e Confiabilidade · Personalização · Privacidade · Compromisso.
+        </p>
+        <div class="partners-grid">
+          <div class="partner-box"><strong>Julia</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Recursos Humanos (RH)</div></div>
+          <div class="partner-box"><strong>Miguel</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Comercial</div></div>
+          <div class="partner-box"><strong>Luiza</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Marketing</div></div>
+          <div class="partner-box"><strong>Rayssa</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Tecnologia</div></div>
+          <div class="partner-box"><strong>Jeremias</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Financeiro</div></div>
+        </div>
+        <div class="swot-2x2">
+          <div class="swot-cell">
+            <h5 style="color:#016963;">Forças (S)</h5>
+            <ul>
+              <li>Recomendações personalizadas por contexto, companhia, orçamento e ocasião.</li>
+              <li>Versatilidade, equipe multidisciplinar e implantação regional gradual.</li>
+            </ul>
+          </div>
+          <div class="swot-cell">
+            <h5 style="color:#C82B5C;">Fraquezas (W)</h5>
+            <ul>
+              <li>Fase inicial de desenvolvimento e validação sem histórico real de retenção.</li>
+              <li>Equipe inicial reduzida e dependência da rede de parceiros.</li>
+            </ul>
+          </div>
+          <div class="swot-cell">
+            <h5 style="color:#016963;">Oportunidades (O)</h5>
+            <ul>
+              <li>Boa receptividade na pesquisa, alto uso mobile e turismo/gastronomia locais.</li>
+              <li>Parcerias com QR Codes e expansão no Vale do Paraíba.</li>
+            </ul>
+          </div>
+          <div class="swot-cell">
+            <h5 style="color:#C82B5C;">Ameaças (T)</h5>
+            <ul>
+              <li>Concorrência (Google Maps, Duo Gourmet, Primeira) e sazonalidade do turismo.</li>
+              <li>Oscilações econômicas e restrições financeiras de estabelecimentos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottombar">
+  <button type="button" class="nav-item active" data-t="explorar" onclick="openTab('explorar')">
+    <span>🧭</span><span>Explorar</span>
+  </button>
+  <button type="button" class="nav-item" data-t="match" onclick="openTab('match')">
+    <span>✨</span><span>Match</span>
+  </button>
+  <button type="button" class="nav-item" data-t="chat" onclick="openTab('chat')">
+    <span>💬</span><span>Chat</span>
+  </button>
+  <button type="button" class="nav-item" data-t="cupons" onclick="openTab('cupons')">
+    <span>🎟️</span><span>Cupons</span>
+  </button>
+  <button type="button" class="nav-item" data-t="salvos" onclick="openTab('salvos')">
+    <span>❤️</span><span>Salvos</span>
+  </button>
+  <button type="button" class="nav-item" data-t="perfil" onclick="openTab('perfil')">
+    <span>💎</span><span>Perfil</span>
+  </button>
+</nav>
+
+<!-- MODAL DETALHES COMPLETO DO LOCAL (VISÃO GERAL, CARDÁPIO, AVALIAÇÕES & ROTA) -->
+<div class="modal-bg" id="detailModal" onclick="if(event.target.id==='detailModal') closeModal('detailModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="sec-title" id="dTitle">Local</h3>
+      <button type="button" class="modal-x" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div id="dBody"></div>
+  </div>
+</div>
+
+<!-- MODAL PAGAMENTO -->
+<div class="modal-bg" id="payModal" onclick="if(event.target.id==='payModal') closeModal('payModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="sec-title" id="pTitle">Ativar Plano</h3>
+      <button type="button" class="modal-x" onclick="closeModal('payModal')">✕</button>
+    </div>
+    <form onsubmit="confirmPay(event)">
+      <p id="pDesc" style="font-size:13px;color:var(--muted);margin-top:0;"></p>
+      <div class="field">
+        <label>Forma de pagamento</label>
+        <select class="ctrl" id="pMethod">
+          <option value="PIX Instantâneo">PIX Instantâneo</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Responsável / Estabelecimento</label>
+        <input type="text" class="ctrl" id="pHolder" value="Jeremias · Where Up" required />
+      </div>
+      <button type="submit" class="btn-pink">Confirmar Plano</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "whereup_v7_state";
+
+const CONTACTS_META = {
+  turma: {
+    title: "Where Up · Chat da Turma",
+    badge: "● Grupo",
+    sub: "Combine lugares, valores, rotas no Maps e cupons juntos",
+    banner: "💬 Chat em grupo com a turma de Guaratinguetá &amp; Aparecida.",
+    senderLabel: "Turma"
+  },
+  luiza: {
+    title: "Luiza · Marketing",
+    badge: "● Online",
+    sub: "Conversa individual · Dicas de lugares, fotos e novidades",
+    banner: "✨ Conversa individual com <strong>Luiza</strong> (Diretora de Marketing).",
+    senderLabel: "Luiza"
+  },
+  miguel: {
+    title: "Miguel · Comercial",
+    badge: "● Online",
+    sub: "Conversa individual · Parcerias, cupons e rolês da região",
+    banner: "🤝 Conversa individual com <strong>Miguel</strong> (Diretor Comercial).",
+    senderLabel: "Miguel"
+  },
+  julia: {
+    title: "Julia · RH & Conexão",
+    badge: "● Disponível",
+    sub: "Conversa individual · Encontros tranquilos e clima aconchegante",
+    banner: "🌿 Conversa individual com <strong>Julia</strong> (Diretora de RH).",
+    senderLabel: "Julia"
+  },
+  rayssa: {
+    title: "Rayssa · Tecnologia",
+    badge: "● Online",
+    sub: "Conversa individual · Rotas rápidas, testes e sugestões do app",
+    banner: "🚀 Conversa individual com <strong>Rayssa</strong> (Diretora de Tecnologia).",
+    senderLabel: "Rayssa"
+  }
+};
+
+const VENUES = [
+  {
+    id: "cafe-da-praca",
+    name: "Café da Praça",
+    category: "Cafés",
+    city: "Guaratinguetá",
+    neighborhood: "Centro",
+    address: "Praça Conselheiro Rodrigues Alves, Centro, Guaratinguetá - SP",
+    km: 1.2,
+    rating: 4.8,
+    price: 24,
+    tier: "Econômico",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "WHEREUP15",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 08h às 20h",
+    company: ["Casal", "Amigos", "Família"],
+    vibe: ["Aconchegante"],
+    desc: "Cafeteria artesanal acolhedora com grãos selecionados da Serra da Mantiqueira, bolos caseiros e espressos especiais.",
+    menu: ["Cappuccino da Mantiqueira (R$ 16)", "Bolo caseiro de fubá com goiabada (R$ 14)", "Pão de queijo recheado (R$ 13)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 5,0", comment: "Café super cheiroso e o bolo de fubá com goiabada é um abraço! Ótimo para conversar." },
+      { author: "Julia", score: "★ 4,8", comment: "Ambiente calmo, bem cuidado e com cupom WHEREUP15 ajuda demais no lanche da tarde." }
+    ],
+    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "la-pasta-risotto",
+    name: "La Pasta & Risotto Empório",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "Portal das Colinas",
+    address: "Av. Juscelino Kubitschek de Oliveira, Portal das Colinas, Guaratinguetá - SP",
+    km: 2.2,
+    rating: 4.9,
+    price: 76,
+    tier: "Especial",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "MASSA10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 18h às 23h30",
+    company: ["Casal", "Família"],
+    vibe: ["Gastronômico", "Aconchegante"],
+    desc: "Massas artesanais feitas diariamente com farinha italiana, molhos cozidos lentamente e ambiente intimista para jantares especiais.",
+    menu: ["Tagliolini ao Funghi Trufado (R$ 68)", "Risotto de Camarão & Limão Siciliano (R$ 79)", "Tiramisù da Casa (R$ 26)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,9", comment: "Pratos muito bem servidos, atendimento atencioso e perfeito para uma noite mais especial." },
+      { author: "Rayssa", score: "★ 4,9", comment: "O risotto de camarão fica no ponto certo e o acesso pelo Portal das Colinas é super prático." }
+    ],
+    img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "kart-speed-park",
+    name: "Kart & Speed Park Vale",
+    category: "Lazer",
+    city: "Aparecida",
+    neighborhood: "Itaguaçu",
+    address: "Av. Getúlio Vargas, Itaguaçu, Aparecida - SP",
+    km: 4.2,
+    rating: 4.8,
+    price: 75,
+    tier: "Moderado",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "KARTUP",
+    status: "Pista aberta",
+    hours: "Qui–Dom · 13h às 22h",
+    company: ["Amigos"],
+    vibe: ["Agitado / Música"],
+    desc: "Pista outdoor cronometrada com karts de alta performance, pódio para fotos com a galera e área de convivência.",
+    menu: ["Bateria 20 min cronometrada (R$ 75)", "Combo turma 6+ pilotos (-10%)", "Lanches e bebidas no box"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,9", comment: "Muito divertido com a turma! Disputa boa até a última volta e fotos ótimas no pódio." },
+      { author: "Rayssa", score: "★ 4,7", comment: "Cronometragem clara e clima animado para reunir os amigos no fim de semana." }
+    ],
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "bistro-central-guara",
+    name: "Bistrô Central Guará",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "Centro",
+    address: "Rua Rui Barbosa, Centro, Guaratinguetá - SP",
+    km: 1.5,
+    rating: 4.7,
+    price: 54,
+    tier: "Moderado",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "BISTROUP",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 11h30 às 23h",
+    company: ["Amigos", "Casal", "Família"],
+    vibe: ["Gastronômico", "Aconchegante"],
+    desc: "Pratos executivos e à la carte com pegada contemporânea, hambúrgueres artesanais, carnes grelhadas e drinks autorais.",
+    menu: ["Smash Duplo Bacon & Cheddar (R$ 38)", "Filé ao Molho Madeira com Batatas Rústicas (R$ 59)", "Mocktail Cítrico (R$ 19)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,8", comment: "Cardápio variado que agrada todo mundo — desde quem quer lanche até prato principal." }
+    ],
+    img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "mirante-aparecida-vista",
+    name: "Mirante & Parque Vale da Fé",
+    category: "Passeios",
+    city: "Aparecida",
+    neighborhood: "Morro do Cruzeiro",
+    address: "Morro do Cruzeiro, Aparecida - SP",
+    km: 3.6,
+    rating: 4.9,
+    price: 18,
+    tier: "Econômico",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "VISTAUP",
+    status: "Aberto agora",
+    hours: "Todos os dias · 07h às 19h",
+    company: ["Família", "Casal", "Amigos"],
+    vibe: ["Ar Livre / Vista"],
+    desc: "Vista panorâmica do Vale do Paraíba e de Aparecida, trilhas leves arborizadas e quiosques para descanso ao ar livre.",
+    menu: ["Acesso ao mirante panorâmico", "Água de coco gelada e snacks naturais (R$ 14)", "Área de fotos ao pôr do sol"],
+    reviewsList: [
+      { author: "Julia", score: "★ 5,0", comment: "Visual de tirar o fôlego e excelente custo-benefício para passear sem pressa." }
+    ],
+    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "varanda-do-vale-cafe",
+    name: "Varanda do Vale Espresso & Brunch",
+    category: "Cafés",
+    city: "Aparecida",
+    neighborhood: "Centro",
+    address: "Rua Barão do Rio Branco, Centro, Aparecida - SP",
+    km: 2.9,
+    rating: 4.7,
+    price: 31,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "BRUNCH10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 08h30 às 19h",
+    company: ["Casal", "Família"],
+    vibe: ["Aconchegante", "Ar Livre / Vista"],
+    desc: "Brunch completo, cafés coados na hora, croissants amanteigados e varanda tranquila para recarregar as energias.",
+    menu: ["Tábua de Brunch para 2 (R$ 62)", "Cold Brew com Baunilha (R$ 17)", "Croissant de Chocolate Meio Amargo (R$ 15)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,7", comment: "Ótima opção de brunch em Aparecida com cafés gelados muito bons." }
+    ],
+    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "arena-som-bar",
+    name: "Arena Som & Lounge Vale",
+    category: "Lazer",
+    city: "Guaratinguetá",
+    neighborhood: "Pedregulho",
+    address: "Av. João Pessoa, Pedregulho, Guaratinguetá - SP",
+    km: 2.8,
+    rating: 4.6,
+    price: 48,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "ROLEUP",
+    status: "Aberto agora",
+    hours: "Qui–Sáb · 18h às 01h",
+    company: ["Amigos"],
+    vibe: ["Agitado / Música"],
+    desc: "Música ao vivo, porções caprichadas para dividir na mesa e ambiente animado para reunir a turma no fim de semana.",
+    menu: ["Porção Mista da Casa para 4 (R$ 84)", "Chopp Artesanal 500ml (R$ 16)", "Noites de MPB, Pop e Acústico"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,6", comment: "Som agradável e porções fartas para dividir entre amigos." }
+    ],
+    img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "trilha-serra-guara",
+    name: "EcoTrilha & Mirante da Mantiqueira",
+    category: "Passeios",
+    city: "Guaratinguetá",
+    neighborhood: "Bairro do Rocinha",
+    address: "Estrada do Rocinha, Guaratinguetá - SP",
+    km: 6.4,
+    rating: 4.8,
+    price: 28,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "TRILHA15",
+    status: "Aberto agora",
+    hours: "Sáb–Dom · 07h30 às 17h",
+    company: ["Amigos", "Família"],
+    vibe: ["Ar Livre / Vista"],
+    desc: "Passeio ecológico em contato direto com a natureza, ar puro da serra e espaços ideais para fotos e piquenique.",
+    menu: ["Trilha guiada nível leve/moderado", "Kit lanche de trilha (R$ 22)", "Mirante da Serra"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,8", comment: "Contato direto com a natureza e ar fresco do Vale para desconectar da rotina." }
+    ],
+    img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "pizzaria-nona-aparecida",
+    name: "Forneria & Pizzaria Nona",
+    category: "Restaurantes",
+    city: "Aparecida",
+    neighborhood: "Jardim Paraíba",
+    address: "Av. Padroeira do Brasil, Jardim Paraíba, Aparecida - SP",
+    km: 3.1,
+    rating: 4.8,
+    price: 46,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "PIZZAUP",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 18h às 23h",
+    company: ["Família", "Amigos", "Casal"],
+    vibe: ["Aconchegante", "Gastronômico"],
+    desc: "Pizzas de fermentação natural assadas em forno de alta temperatura, bordas crocantes e atendimento acolhedor.",
+    menu: ["Margherita Especial com Manjericão (R$ 56)", "Calabresa Artesanal Acebolada (R$ 58)", "Pizza Brigadeiro com Morango (R$ 49)"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,8", comment: "Massa leve e recheio bem distribuído. Excelente para pedir em família ou grupo." }
+    ],
+    img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "espeto-do-vale-grill",
+    name: "Quintal do Vale Grill & Beer",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "São Dimas",
+    address: "Rua Visconde do Rio Branco, São Dimas, Guaratinguetá - SP",
+    km: 1.9,
+    rating: 4.7,
+    price: 42,
+    tier: "Moderado",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "GRILL10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 17h30 às 23h30",
+    company: ["Amigos", "Família"],
+    vibe: ["Agitado / Música", "Aconchegante"],
+    desc: "Espetinhos na brasa, acompanhamentos fresquinhos e clima descontraído para encontros rápidos ou comemorações.",
+    menu: ["Picanha na Brasa + Mandioca (R$ 26)", "Jantinha Completa do Vale (R$ 34)", "Balde de bebidas geladas"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,7", comment: "Espetinhos caprichados e serviço rápido no São Dimas." }
+    ],
+    img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "boliche-lazer-vale",
+    name: "Vale Strike Boliche & Games",
+    category: "Lazer",
+    city: "Aparecida",
+    neighborhood: "Centro",
+    address: "Praça Benedito Meireles, Centro, Aparecida - SP",
+    km: 2.7,
+    rating: 4.6,
+    price: 39,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "STRIKE15",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 14h às 23h",
+    company: ["Amigos", "Família", "Casal"],
+    vibe: ["Agitado / Música"],
+    desc: "Pistas de boliche iluminadas, arcade retrô e petiscos para grupos que querem diversão garantida sem sair da região.",
+    menu: ["1 hora de pista para até 6 pessoas (R$ 120)", "Batata Suprema com Queijo & Bacon (R$ 36)", "Refrigerantes e milk-shakes"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,6", comment: "Ótimo para dar risada em grupo e dividir pista com a galera." }
+    ],
+    img: "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "bosque-das-aguas-passeio",
+    name: "Bosque & Mirante das Águas",
+    category: "Passeios",
+    city: "Guaratinguetá",
+    neighborhood: "Campo do Galvão",
+    address: "Rua Marechal Deodoro, Campo do Galvão, Guaratinguetá - SP",
+    km: 2.4,
+    rating: 4.7,
+    price: 15,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "PASSEIOUP",
+    status: "Aberto agora",
+    hours: "Todos os dias · 06h30 às 18h30",
+    company: ["Família", "Casal"],
+    vibe: ["Ar Livre / Vista", "Aconchegante"],
+    desc: "Caminhada tranquila, sombra de árvores centenárias e espaço aberto perfeito para tarde em família ou a dois.",
+    menu: ["Passeio ao ar livre", "Café da manhã na praça ao lado (R$ 22)", "Área sombreada para leitura"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,7", comment: "Lugar tranquilo, arborizado e ótimo para desacelerar no fim da tarde." }
+    ],
+    img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "sabor-mantiqueira-burger",
+    name: "Sabor da Mantiqueira Burger & Grill",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "Pedregulho",
+    address: "Rua dos Ipês, Pedregulho, Guaratinguetá - SP",
+    km: 2.6,
+    rating: 4.8,
+    price: 44,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "BURGERUP15",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 18h às 23h30",
+    company: ["Amigos", "Casal"],
+    vibe: ["Gastronômico", "Agitado / Música"],
+    desc: "Hambúrgueres artesanais grelhados no fogo, maionese defumada da casa e batatas crocantes para encerrar o dia bem.",
+    menu: ["Mantiqueira Duplo Defumado (R$ 42)", "Fritas com Ervas e Queijo Canastra (R$ 24)", "Milk-shake de Paçoca (R$ 19)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,8", comment: "Blend bem temperado e batata super crocante. Ótima pedida no Pedregulho." }
+    ],
+    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "cantinho-do-cafe-bistro",
+    name: "Cantinho do Café & Bistrô",
+    category: "Cafés",
+    city: "Guaratinguetá",
+    neighborhood: "São Dimas",
+    address: "Rua Alberto Santos Dumont, São Dimas, Guaratinguetá - SP",
+    km: 1.8,
+    rating: 4.8,
+    price: 26,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "CAFEGUARA10",
+    status: "Aberto agora",
+    hours: "Ter–Sáb · 08h30 às 19h30",
+    company: ["Casal", "Amigos"],
+    vibe: ["Aconchegante"],
+    desc: "Espaço charmoso no São Dimas com cafés especiais coados na hora, tortas salgadas leves e música ambiente suave.",
+    menu: ["Espresso Duplo + Torta de Limão (R$ 24)", "Latte Caramelo Salgado (R$ 17)", "Quiche de Alho-Poró (R$ 18)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,9", comment: "Cantinho super acolhedor e ótimo para trabalhar ou conversar com calma." }
+    ],
+    img: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "pista-vale-kart-indoor",
+    name: "Arena Vale Kart & Games",
+    category: "Lazer",
+    city: "Guaratinguetá",
+    neighborhood: "Portal das Colinas",
+    address: "Av. Brigadeiro José Vicente de Faria Lima, Portal das Colinas, Guaratinguetá - SP",
+    km: 2.5,
+    rating: 4.7,
+    price: 68,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "SPEEDGUARA",
+    status: "Aberto agora",
+    hours: "Qui–Dom · 14h às 22h30",
+    company: ["Amigos", "Família"],
+    vibe: ["Agitado / Música"],
+    desc: "Diversão acelerada no Portal das Colinas com baterias de kart, simuladores e área para reunir a turma.",
+    menu: ["Bateria completa 15 min (R$ 68)", "Desafio em duplas com cronômetro", "Bebidas geladas e lanches rápidos"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,7", comment: "Bem localizado em Guará e ótimo para reunir a galera no fim da tarde." }
+    ],
+    img: "https://images.unsplash.com/photo-1547036967-233c1a28e3d1?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "parque-ecologico-pedregulho",
+    name: "Parque Ecológico do Pedregulho",
+    category: "Passeios",
+    city: "Guaratinguetá",
+    neighborhood: "Pedregulho",
+    address: "Rua do Cruzeiro, Pedregulho, Guaratinguetá - SP",
+    km: 2.3,
+    rating: 4.7,
+    price: 12,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "PARQUEUP",
+    status: "Aberto agora",
+    hours: "Todos os dias · 06h às 18h",
+    company: ["Família", "Amigos", "Casal"],
+    vibe: ["Ar Livre / Vista", "Aconchegante"],
+    desc: "Área verde ideal para caminhadas leves, descanso ao ar livre e encontros simples no fim da tarde em Guaratinguetá.",
+    menu: ["Caminhada e áreas de convivência", "Água mineral e picolés artesanais (R$ 10)", "Espaço para fotos em grupo"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,7", comment: "Ótimo para arejar a cabeça depois da semana sem gastar muito." }
+    ],
+    img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "doceria-basilica-view",
+    name: "Doceria & Café Basilica View",
+    category: "Cafés",
+    city: "Aparecida",
+    neighborhood: "Centro",
+    address: "Av. Getúlio Vargas, Centro, Aparecida - SP",
+    km: 3.0,
+    rating: 4.9,
+    price: 29,
+    tier: "Econômico",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "DOCEAP15",
+    status: "Aberto agora",
+    hours: "Todos os dias · 08h às 20h",
+    company: ["Casal", "Família", "Amigos"],
+    vibe: ["Aconchegante", "Ar Livre / Vista"],
+    desc: "Doces finos, tortas artesanais e cafés especiais em Aparecida com ambiente iluminado e atendimento acolhedor.",
+    menu: ["Fatia de Torta Belga + Café Coado (R$ 27)", "Brigadeiro de Pistache Artesanal (R$ 9)", "Chocolate Quente Cremoso (R$ 16)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,9", comment: "A torta belga e o atendimento fazem valer muito a parada em Aparecida." }
+    ],
+    img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "cantina-da-serra-massas",
+    name: "Cantina da Serra & Massas",
+    category: "Restaurantes",
+    city: "Aparecida",
+    neighborhood: "Jardim Paraíba",
+    address: "Rua Monte Carmelo, Jardim Paraíba, Aparecida - SP",
+    km: 3.3,
+    rating: 4.8,
+    price: 58,
+    tier: "Moderado",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "CANTINA10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 12h às 23h",
+    company: ["Família", "Casal", "Amigos"],
+    vibe: ["Gastronômico", "Aconchegante"],
+    desc: "Massas gratinadas, rondellis e nhoques caseiros com clima de cantina acolhedora no Jardim Paraíba, em Aparecida.",
+    menu: ["Nhoque à Bolonhesa Gratinado (R$ 49)", "Rondelli de Presunto e Queijo ao Sugo (R$ 54)", "Polenta Frita Crocante (R$ 25)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,8", comment: "Porções bem servidas e sabor caseiro que combina demais com almoço ou jantar." }
+    ],
+    img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "churrascaria-vale-ouro",
+    name: "Churrascaria & Brasa Vale de Ouro",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "Campo do Galvão",
+    address: "Av. Dr. Ariberto Pereira da Cunha, Campo do Galvão, Guaratinguetá - SP",
+    km: 2.1,
+    rating: 4.9,
+    price: 82,
+    tier: "Especial",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "BRASA15",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 11h30 às 23h",
+    company: ["Família", "Amigos", "Casal"],
+    vibe: ["Gastronômico"],
+    desc: "Cortes nobres na brasa, buffet de saladas frescas e acompanhamentos tradicionais para almoços ou jantares completos.",
+    menu: ["Corte Picanha Premium na Brasa (R$ 78)", "Costela Fogo de Chão com Mandioca (R$ 74)", "Buffet Completo & Sobremesas (R$ 82)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,9", comment: "Carnes macias e atendimento muito organizado em família." }
+    ],
+    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "padaria-cafe-manaus-guara",
+    name: "Padaria & Café Arte do Pão",
+    category: "Cafés",
+    city: "Guaratinguetá",
+    neighborhood: "Centro",
+    address: "Rua São José, Centro, Guaratinguetá - SP",
+    km: 1.0,
+    rating: 4.7,
+    price: 22,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "PAOUP10",
+    status: "Aberto agora",
+    hours: "Todos os dias · 06h às 21h",
+    company: ["Família", "Amigos", "Casal"],
+    vibe: ["Aconchegante"],
+    desc: "Forno quente o dia inteiro, pães de fermentação própria, salgados assados e cafés perfeitos para manhã ou fim de tarde.",
+    menu: ["Café com Leite + Misto Quente na Baguete (R$ 21)", "Sonho Recheado de Creme (R$ 11)", "Suco Natural de Laranja 400ml (R$ 12)"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,7", comment: "Prático no Centro de Guará, sempre fresquinho e com preço justo." }
+    ],
+    img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "pub-rock-vale-guara",
+    name: "Garage Rock & Petiscos Vale",
+    category: "Lazer",
+    city: "Guaratinguetá",
+    neighborhood: "São Dimas",
+    address: "Rua Almirante Tamandaré, São Dimas, Guaratinguetá - SP",
+    km: 1.7,
+    rating: 4.7,
+    price: 45,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "ROCKUP15",
+    status: "Aberto agora",
+    hours: "Qui–Sáb · 18h às 01h30",
+    company: ["Amigos", "Casal"],
+    vibe: ["Agitado / Música"],
+    desc: "Playlist de rock nacional e internacional, bandas ao vivo nos fins de semana, porções quentes e cervejas geladas.",
+    menu: ["Tábua Garage de Petiscos (R$ 68)", "Long Neck Gelada (R$ 14)", "Double Burger da Casa (R$ 39)"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,7", comment: "Som na medida e ótima energia para reunir a turma." }
+    ],
+    img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "praca-da-liberdade-passeio",
+    name: "Praça & Jardim Histórico Vale",
+    category: "Passeios",
+    city: "Guaratinguetá",
+    neighborhood: "Centro",
+    address: "Praça Santo Antônio, Centro, Guaratinguetá - SP",
+    km: 1.1,
+    rating: 4.6,
+    price: 14,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "JARDIM10",
+    status: "Aberto agora",
+    hours: "Todos os dias · 06h às 22h",
+    company: ["Família", "Casal", "Amigos"],
+    vibe: ["Ar Livre / Vista", "Aconchegante"],
+    desc: "Passeio central arborizado com bancos, iluminação noturna agradável e opções de sorvetes e cafés ao redor.",
+    menu: ["Passeio livre pela praça", "Sorvete artesanal de casquinha (R$ 12)", "Água de coco e snacks (R$ 14)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,6", comment: "Ótimo ponto de encontro central para caminhar e bater papo." }
+    ],
+    img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "sushi-bar-mantiqueira",
+    name: "Mantiqueira Sushi & Oriental",
+    category: "Restaurantes",
+    city: "Guaratinguetá",
+    neighborhood: "Portal das Colinas",
+    address: "Av. Juscelino Kubitschek de Oliveira, Portal das Colinas, Guaratinguetá - SP",
+    km: 2.3,
+    rating: 4.9,
+    price: 88,
+    tier: "Especial",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "SUSHIUP10",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 18h30 às 23h30",
+    company: ["Casal", "Amigos"],
+    vibe: ["Gastronômico", "Aconchegante"],
+    desc: "Combinados de sushis e sashimis frescos, hot rolls crocantes, yakisoba caprichado e ambiente moderno.",
+    menu: ["Combinado Especial 24 peças (R$ 86)", "Yakisoba Tradicional de Carne & Legumes (R$ 54)", "Harumaki de Queijo 4 un. (R$ 22)"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,9", comment: "Peixes frescos e apresentação impecável no Portal das Colinas." }
+    ],
+    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "cafe-da-colina-guara",
+    name: "Café da Colina & Gelateria",
+    category: "Cafés",
+    city: "Guaratinguetá",
+    neighborhood: "Portal das Colinas",
+    address: "Rua das Palmeiras, Portal das Colinas, Guaratinguetá - SP",
+    km: 2.1,
+    rating: 4.8,
+    price: 27,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "GELATO15",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 10h às 21h",
+    company: ["Casal", "Família", "Amigos"],
+    vibe: ["Aconchegante", "Ar Livre / Vista"],
+    desc: "Cafés especiais combinados com gelatos artesanais de frutas do Vale, chocolates e tortas leves.",
+    menu: ["Taça de Gelato Artesanal 2 bolas (R$ 22)", "Affogato com Espresso Quente (R$ 21)", "Waffle com Calda de Frutas Vermelhas (R$ 26)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,8", comment: "O affogato e os gelatos são perfeitos para dias quentes." }
+    ],
+    img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "sinuca-e-jogos-vale",
+    name: "Club Sinuca, Dardos & Beer",
+    category: "Lazer",
+    city: "Guaratinguetá",
+    neighborhood: "Centro",
+    address: "Rua XV de Novembro, Centro, Guaratinguetá - SP",
+    km: 1.3,
+    rating: 4.6,
+    price: 36,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "SINUCA10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 17h às 00h",
+    company: ["Amigos"],
+    vibe: ["Agitado / Música"],
+    desc: "Mesas de sinuca oficiais, alvos de dardos, jogos de tabuleiro e porções rápidas para descontrair com a turma.",
+    menu: ["Hora de mesa de sinuca (R$ 28)", "Porção de Calabresa Acebolada (R$ 34)", "Refrigerantes e sucos gelados"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,6", comment: "Clima super descontraído para jogar sinuca e dar risada com os amigos." }
+    ],
+    img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "mirante-do-rio-paraiba-guara",
+    name: "Orla & Mirante do Rio Paraíba",
+    category: "Passeios",
+    city: "Guaratinguetá",
+    neighborhood: "Beira Rio",
+    address: "Av. da Integração, Beira Rio, Guaratinguetá - SP",
+    km: 1.6,
+    rating: 4.7,
+    price: 16,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "RIOUP10",
+    status: "Aberto agora",
+    hours: "Todos os dias · 05h30 às 21h",
+    company: ["Amigos", "Família", "Casal"],
+    vibe: ["Ar Livre / Vista"],
+    desc: "Caminho para caminhada, corrida leve ou pedalada à beira do rio com brisa fresca e vista aberta.",
+    menu: ["Caminhada e área de lazer ao ar livre", "Bebida isotônica ou água de coco (R$ 12)", "Espaço para alongamento e fotos"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,7", comment: "Ótimo para caminhar no fim da tarde e relaxar com vista para o rio." }
+    ],
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "restaurante-casa-da-colina-ap",
+    name: "Restaurante Casa da Colina",
+    category: "Restaurantes",
+    city: "Aparecida",
+    neighborhood: "Morro do Cruzeiro",
+    address: "Av. Washington Luiz, Morro do Cruzeiro, Aparecida - SP",
+    km: 3.5,
+    rating: 4.9,
+    price: 79,
+    tier: "Especial",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "COLINAAP10",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 12h às 22h30",
+    company: ["Casal", "Família"],
+    vibe: ["Gastronômico", "Ar Livre / Vista"],
+    desc: "Culinária regional sofisticada com vista privilegiada, pratos assinados e ambiente elegante para ocasiões especiais.",
+    menu: ["Tilápia Grelhada com Crosta de Castanhas (R$ 72)", "Filé Mignon ao Vinho Tinto (R$ 84)", "Pudim de Leite Condensado da Casa (R$ 21)"],
+    reviewsList: [
+      { author: "Luiza", score: "★ 4,9", comment: "Vista incrível de Aparecida e pratos muito bem executados." }
+    ],
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "cafe-da-estacao-aparecida",
+    name: "Café & Confeitaria Estação Vale",
+    category: "Cafés",
+    city: "Aparecida",
+    neighborhood: "Jardim Paraíba",
+    address: "Rua dos Operários, Jardim Paraíba, Aparecida - SP",
+    km: 3.2,
+    rating: 4.8,
+    price: 25,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "ESTACAO15",
+    status: "Aberto agora",
+    hours: "Ter–Dom · 08h às 19h30",
+    company: ["Casal", "Família", "Amigos"],
+    vibe: ["Aconchegante"],
+    desc: "Cafés expressos, pães de queijo quentinhos, roscas doces e tortas caseiras para um café da tarde tranquilo.",
+    menu: ["Cappuccino Cremoso + Rosca Doce (R$ 22)", "Pão de Queijo com Requeijão (R$ 14)", "Chá Gelado de Pêssego (R$ 13)"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,8", comment: "Muito acolhedor e com preços bem acessíveis." }
+    ],
+    img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "lounge-noite-vale-aparecida",
+    name: "Mirante Lounge & Música Aparecida",
+    category: "Lazer",
+    city: "Aparecida",
+    neighborhood: "Centro",
+    address: "Rua Monte Castelo, Centro, Aparecida - SP",
+    km: 2.8,
+    rating: 4.7,
+    price: 49,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "",
+    coupon: "NOITEAP15",
+    status: "Aberto agora",
+    hours: "Qui–Sáb · 18h30 às 00h30",
+    company: ["Amigos", "Casal"],
+    vibe: ["Agitado / Música", "Ar Livre / Vista"],
+    desc: "Drinks sem álcool e autorais, petiscos variados e música ao vivo para encerrar o passeio com estilo.",
+    menu: ["Tábua de Frios & Queijos (R$ 64)", "Drink Cítrico da Casa (R$ 24)", "Porção de Batata Canoa (R$ 32)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,7", comment: "Ambiente animado e ótimo para relaxar à noite em Aparecida." }
+    ],
+    img: "https://images.unsplash.com/photo-1470337414636-02951152c49f?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "mirante-do-cruzeiro-trilha-ap",
+    name: "Caminho do Cruzeiro & Mirante",
+    category: "Passeios",
+    city: "Aparecida",
+    neighborhood: "Morro do Cruzeiro",
+    address: "Subida do Morro do Cruzeiro, Aparecida - SP",
+    km: 3.7,
+    rating: 4.8,
+    price: 15,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "CRUZEIRO10",
+    status: "Aberto agora",
+    hours: "Todos os dias · 06h às 19h",
+    company: ["Família", "Casal", "Amigos"],
+    vibe: ["Ar Livre / Vista"],
+    desc: "Percurso clássico de caminhada com vista ampla da cidade, espaços de contemplação e clima calmo.",
+    menu: ["Passeio e mirante panorâmico", "Água gelada e barra de cereais/fruta (R$ 12)", "Mirante fotográfico"],
+    reviewsList: [
+      { author: "Rayssa", score: "★ 4,8", comment: "Visual amplo e super agradável para fazer com calma." }
+    ],
+    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "hamburgueria-brasa-aparecida",
+    name: "Braseiro Burger & Batata Aparecida",
+    category: "Restaurantes",
+    city: "Aparecida",
+    neighborhood: "Itaguaçu",
+    address: "Av. Getúlio Vargas, Itaguaçu, Aparecida - SP",
+    km: 4.0,
+    rating: 4.7,
+    price: 43,
+    tier: "Moderado",
+    badge: "Parceiro Destaque",
+    badgeCls: "destaque",
+    coupon: "BRASEIRO15",
+    status: "Aberto agora",
+    hours: "Qua–Dom · 18h às 23h30",
+    company: ["Amigos", "Casal", "Família"],
+    vibe: ["Gastronômico", "Agitado / Música"],
+    desc: "Burgers suculentos no pão brioche, onion rings crocantes e molhos especiais no Itaguaçu, em Aparecida.",
+    menu: ["Braseiro Bacon Clássico (R$ 39)", "Onion Rings Crocantes (R$ 23)", "Refrigerante Lata ou Suco (R$ 9)"],
+    reviewsList: [
+      { author: "Miguel", score: "★ 4,7", comment: "Lanche bem montado e excelente custo-benefício em Aparecida." }
+    ],
+    img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    id: "parque-das-flores-vale",
+    name: "Jardim Botânico & Parque do Vale",
+    category: "Passeios",
+    city: "Aparecida",
+    neighborhood: "Jardim Paraíba",
+    address: "Rua das Flores, Jardim Paraíba, Aparecida - SP",
+    km: 3.1,
+    rating: 4.8,
+    price: 17,
+    tier: "Econômico",
+    badge: "Parceiro Pro",
+    badgeCls: "pro",
+    coupon: "FLORES10",
+    status: "Aberto agora",
+    hours: "Todos os dias · 07h às 18h",
+    company: ["Família", "Casal"],
+    vibe: ["Ar Livre / Vista", "Aconchegante"],
+    desc: "Canteiros floridos, caminhos pavimentados para passeio tranquilo e sombra ideal para tardes em família.",
+    menu: ["Passeio pelos jardins", "Picolé de fruta natural (R$ 11)", "Área de descanso e fotos"],
+    reviewsList: [
+      { author: "Julia", score: "★ 4,8", comment: "Muito bem cuidado e tranquilo para passear em família." }
+    ],
+    img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80"
+  }
+];
+
+const COUPONS = [
+  { code: "WHEREUP15", place: "Café da Praça · Guaratinguetá", benefit: "15% OFF em cafés e bolos acima de R$ 35", exp: "Válido até 31/12/2026" },
+  { code: "KARTUP", place: "Kart & Speed Park Vale · Aparecida", benefit: "10% OFF na bateria de corrida para grupos", exp: "Válido até 31/12/2026" },
+  { code: "MASSA10", place: "La Pasta & Risotto Empório · Guaratinguetá", benefit: "Sobremesa cortesia na compra de prato principal", exp: "Válido até 31/12/2026" },
+  { code: "VISTAUP", place: "Mirante & Parque Vale da Fé · Aparecida", benefit: "Combo lanche + bebida com vantagem Where Up", exp: "Válido até 31/12/2026" },
+  { code: "BURGERUP15", place: "Sabor da Mantiqueira Burger & Grill · Guaratinguetá", benefit: "15% OFF no combo burger + batata da casa", exp: "Válido até 31/12/2026" },
+  { code: "DOCEAP15", place: "Doceria & Café Basilica View · Aparecida", benefit: "15% OFF em fatias de torta e cafés especiais", exp: "Válido até 31/12/2026" },
+  { code: "BRASA15", place: "Churrascaria & Brasa Vale de Ouro · Guaratinguetá", benefit: "15% OFF em sobremesas ou bebidas da casa", exp: "Válido até 31/12/2026" },
+  { code: "SUSHIUP10", place: "Mantiqueira Sushi & Oriental · Guaratinguetá", benefit: "10% OFF em combinados acima de R$ 140", exp: "Válido até 31/12/2026" }
+];
+
+const DEFAULT_THREADS = {
+  turma: [
+    { who: "Luiza (Marketing)", hour: "23:10", text: "Turma, qual o rolê de hoje em Guaratinguetá ou Aparecida?" },
+    { who: "Miguel (Comercial)", hour: "23:12", text: "Kart & Speed Park Vale ou Bistrô Central Guará estão mandando bem!" },
+    { who: "Jeremias · Finanças", hour: "23:14", text: "Bora olhar valores por pessoa e cupons antes de fechar." }
+  ],
+  luiza: [
+    { who: "Luiza", hour: "22:40", text: "Oi Jeremias! Vi o Café da Praça com cupom WHEREUP15, o que você acha?" }
+  ],
+  miguel: [
+    { who: "Miguel", hour: "22:50", text: "E aí Jeremias, fechamos o Kart & Speed Park Vale ou o Bistrô Central?" }
+  ],
+  julia: [
+    { who: "Julia", hour: "22:55", text: "Oi Jeremias! Se quiser um lugar calmo e bonito, o Mirante Vale da Fé está ótimo." }
+  ],
+  rayssa: [
+    { who: "Rayssa", hour: "23:02", text: "Jeremias, testei as rotas no Google Maps direto do modal do lugar e ficou bem prático!" }
+  ]
+};
+
+const DEFAULT_DATA = {
+  loggedIn: false,
+  user: {
+    name: "Jeremias",
+    nickname: "Jeremias · Finanças",
+    email: "jeremias@whereup.com.br",
+    avatar: "JE",
+    city: "Guará & Aparecida",
+    origin: "Centro, Guaratinguetá - SP",
+    bio: "Explorando o melhor de Guará & Aparecida ✨",
+    budget: "Flexível (Todos)",
+    company: "Amigos",
+    vibe: "Qualquer clima",
+    favs: ["Restaurantes", "Cafés"],
+    prefs: {
+      coupons: true,
+      maps: true,
+      group: true
+    },
+    plan: "Gratuito",
+    planPrice: "R$ 0,00"
+  },
+  city: "Todas",
+  category: "Todas",
+  favorites: ["cafe-da-praca"],
+  shared: 4,
+  reviews: 0,
+  customReviews: {},
+  match: { company: "Qualquer companhia", budget: "Todos", vibe: "Qualquer clima" },
+  activeThread: "turma",
+  threads: JSON.parse(JSON.stringify(DEFAULT_THREADS))
+};
+
+let data = loadData();
+let activeDetailVenueId = null;
+let activeDetailTab = "visao";
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    const parsed = JSON.parse(raw);
+    return {
+      ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+      ...parsed,
+      user: {
+        ...JSON.parse(JSON.stringify(DEFAULT_DATA.user)),
+        ...(parsed.user || {}),
+        prefs: {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA.user.prefs)),
+          ...((parsed.user && parsed.user.prefs) || {})
+        }
+      },
+      match: { ...JSON.parse(JSON.stringify(DEFAULT_DATA.match)), ...(parsed.match || {}) },
+      customReviews: { ...(parsed.customReviews || {}) },
+      threads: {
+        ...JSON.parse(JSON.stringify(DEFAULT_THREADS)),
+        ...(parsed.threads || {})
+      }
+    };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+}
+
+function saveData() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function initialsFromName(name) {
+  const clean = String(name || "WU").replace(/[^A-Za-zÀ-ÿ0-9 ]/g, " ").trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (!parts.length) return "WU";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function getGoogleMapsRouteUrl(venue) {
+  const origin = encodeURIComponent(data.user.origin || "Centro, Guaratinguetá - SP");
+  const destination = encodeURIComponent(`${venue.name}, ${venue.address}`);
+  return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&travelmode=driving`;
+}
+
+function getGoogleMapsSearchUrl(venue) {
+  const q = encodeURIComponent(`${venue.name}, ${venue.address}`);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+function copyAddress(addr) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(addr).catch(() => {});
+  }
+  toast("Endereço copiado!");
+}
+
+// AUTH
+function setAuthMode(m) {
+  const login = m === "login";
+  document.getElementById("btnModeLogin").classList.toggle("active", login);
+  document.getElementById("btnModeSignup").classList.toggle("active", !login);
+  document.getElementById("signupNameField").style.display = login ? "none" : "block";
+  document.getElementById("signupCityField").style.display = login ? "none" : "block";
+  document.getElementById("authSubmitBtn").textContent = login ? "Entrar no Where Up" : "Criar conta e entrar";
+}
+
+function submitAuth(e) {
+  e.preventDefault();
+  const signup = document.getElementById("btnModeSignup").classList.contains("active");
+  const email = document.getElementById("authEmailInput").value.trim();
+  const name = document.getElementById("authNameInput").value.trim();
+  const city = document.getElementById("authCitySelect").value;
+  data.loggedIn = true;
+  data.user.email = email;
+  if (signup && name) {
+    data.user.name = name;
+    data.user.nickname = name;
+    data.user.avatar = initialsFromName(name);
+    data.user.city = city;
+  }
+  saveData();
+  syncAll();
+  toast("Bem-vindo ao Where Up, " + data.user.name + "!");
+}
+
+function quickEnter() {
+  data.loggedIn = true;
+  data.user.name = "Jeremias";
+  data.user.avatar = "JE";
+  data.user.city = "Guará & Aparecida";
+  saveData();
+  syncAll();
+  toast("Conectado como Jeremias!");
+}
+
+function logout() {
+  data.loggedIn = false;
+  saveData();
+  syncAll();
+  toast("Você saiu da conta.");
+}
+
+// TABS
+function openTab(name) {
+  document.querySelectorAll(".page-tab").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.t === name));
+  if (name === "match") renderMatch();
+  if (name === "chat") renderChat();
+  if (name === "cupons") renderCoupons();
+  if (name === "salvos") renderSaved();
+  if (name === "perfil") fillProfileForm();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToBusinessSection() {
+  openTab("perfil");
+  setTimeout(() => {
+    const el = document.getElementById("businessSection");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, 120);
+}
+
+// EXPLORE
+function chooseCity(c) {
+  data.city = c;
+  saveData();
+  document.querySelectorAll(".city-btn").forEach(b => b.classList.toggle("active", b.dataset.city === c));
+  document.getElementById("topCityLabel").textContent = c === "Todas" ? "Todas" : c;
+  renderExplore();
+}
+
+function chooseCategory(cat) {
+  data.category = cat;
+  saveData();
+  document.querySelectorAll(".cat-card").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+  renderExplore();
+}
+
+function resetExploreFilters() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("sortSelect").value = "destaques";
+  data.city = "Todas";
+  data.category = "Todas";
+  saveData();
+  document.querySelectorAll(".city-btn").forEach(b => b.classList.toggle("active", b.dataset.city === "Todas"));
+  document.querySelectorAll(".cat-card").forEach(c => c.classList.toggle("active", c.dataset.cat === "Todas"));
+  document.getElementById("topCityLabel").textContent = "Todas";
+  renderExplore();
+  toast("Filtros redefinidos.");
+}
+
+function filteredList() {
+  const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+  const sort = document.getElementById("sortSelect")?.value || "destaques";
+  let arr = VENUES.filter(v => {
+    const okCity = data.city === "Todas" || v.city === data.city;
+    const okCat = data.category === "Todas" || v.category === data.category;
+    const okQ = !q ||
+      v.name.toLowerCase().includes(q) ||
+      v.city.toLowerCase().includes(q) ||
+      v.neighborhood.toLowerCase().includes(q) ||
+      v.address.toLowerCase().includes(q) ||
+      v.category.toLowerCase().includes(q) ||
+      v.desc.toLowerCase().includes(q);
+    return okCity && okCat && okQ;
+  });
+  if (sort === "avaliacao") arr.sort((a, b) => b.rating - a.rating);
+  if (sort === "preco_asc") arr.sort((a, b) => a.price - b.price);
+  if (sort === "preco_desc") arr.sort((a, b) => b.price - a.price);
+  if (sort === "distancia") arr.sort((a, b) => a.km - b.km);
+  return arr;
+}
+
+function placeCardHTML(v) {
+  const isFav = data.favorites.includes(v.id);
+  const priceSymbol = v.tier === "Econômico" ? "$" : v.tier === "Moderado" ? "$$" : "$$$";
+  const showCoupon = data.user.prefs.coupons && v.coupon;
+  return `
+    <article class="place-card">
+      <div class="place-photo" onclick="openDetail('${v.id}', 'visao')">
+        <img src="${v.img}" alt="${esc(v.name)}" loading="lazy" />
+        <span class="partner-tag ${v.badgeCls}">${esc(v.badge)}</span>
+        <button type="button" class="heart-btn" onclick="event.stopPropagation(); toggleFav('${v.id}')">${isFav ? "♥" : "♡"}</button>
+        ${showCoupon ? `<span class="coupon-chip-img">🎟️ ${esc(v.coupon)}</span>` : ""}
+        <span class="open-chip-img">${esc(v.status)}</span>
+      </div>
+      <div class="place-body">
+        <div class="place-top">
+          <h3 class="place-name" onclick="openDetail('${v.id}', 'visao')">${esc(v.name)}</h3>
+          <span class="place-score">★ ${v.rating.toFixed(1).replace(".", ",")}</span>
+        </div>
+        <div class="place-meta">${esc(v.category)} • ${esc(v.city)} (${esc(v.neighborhood)}) • ${v.km.toFixed(1).replace(".", ",")} km</div>
+        <p class="place-desc">${esc(v.desc)}</p>
+        <div class="pills-line">
+          <span class="pill-price">${priceSymbol} (R$ ${v.price}/pessoa)</span>
+          ${v.vibe.map(vb => `<span class="pill-attr">${esc(vb)}</span>`).join("")}
+          ${v.company.map(cp => `<span class="pill-attr">${esc(cp)}</span>`).join("")}
+        </div>
+        <div class="place-actions">
+          <button type="button" class="btn-detail" onclick="openDetail('${v.id}', 'visao')">Mais informações do lugar</button>
+          <button type="button" class="btn-to-chat" onclick="sendPlaceChat('${v.id}')">💬 Mandar no Chat</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderExplore() {
+  const arr = filteredList();
+  document.getElementById("exploreCount").textContent = `${arr.length} ${arr.length === 1 ? "opção" : "opções"}`;
+  const box = document.getElementById("exploreList");
+  if (!arr.length) {
+    box.innerHTML = `<div class="panel" style="text-align:center;"><p style="margin:0 0 10px 0;font-weight:800;">Nenhum lugar encontrado com esses filtros.</p><button type="button" class="btn-pink" style="width:auto;padding:9px 18px;" onclick="resetExploreFilters()">Mostrar todos</button></div>`;
+    return;
+  }
+  box.innerHTML = arr.map(placeCardHTML).join("");
+}
+
+function toggleFav(id) {
+  const i = data.favorites.indexOf(id);
+  if (i >= 0) {
+    data.favorites.splice(i, 1);
+    toast("Removido dos salvos.");
+  } else {
+    data.favorites.push(id);
+    toast("Salvo nos favoritos!");
+  }
+  saveData();
+  renderExplore();
+  renderSaved();
+  updateStats();
+}
+
+function getAllReviewsForVenue(v) {
+  const extra = data.customReviews[v.id] || [];
+  return [...extra, ...(v.reviewsList || [])];
+}
+
+function openDetail(id, tabName) {
+  const v = VENUES.find(x => x.id === id);
+  if (!v) return;
+  activeDetailVenueId = v.id;
+  if (tabName) activeDetailTab = tabName;
+
+  const fav = data.favorites.includes(v.id);
+  const mapsRouteUrl = getGoogleMapsRouteUrl(v);
+  const mapsSearchUrl = getGoogleMapsSearchUrl(v);
+  const safeAddrAttr = esc(v.address).replace(/'/g, "&#39;");
+  const allRev = getAllReviewsForVenue(v);
+
+  const menuRows = v.menu.map(item => {
+    const parts = item.split(" (");
+    const dish = parts[0] || item;
+    const pricePart = parts[1] ? parts[1].replace(/\)$/, "") : "";
+    return `
+      <div class="menu-row">
+        <span style="font-weight:700;color:var(--text);">${esc(dish)}</span>
+        ${pricePart ? `<span class="pill-attr" style="white-space:nowrap;">${esc(pricePart)}</span>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  const reviewsHtml = allRev.map(r => `
+    <div class="review-card">
+      <div class="review-top">
+        <strong>${esc(r.author)}</strong>
+        <span class="pill-price" style="padding:2px 8px;font-size:11px;">${esc(r.score)}</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text);">${esc(r.comment)}</div>
+    </div>
+  `).join("");
+
+  let tabContent = "";
+
+  if (activeDetailTab === "visao") {
+    tabContent = `
+      <div class="detail-section-box">
+        <strong style="font-size:13px;display:block;margin-bottom:5px;color:var(--black);">✨ Sobre o Lugar</strong>
+        <p style="font-size:13px;margin:0 0 10px 0;color:var(--text);">${esc(v.desc)}</p>
+        <div class="venue-highlights" style="margin-bottom:0;">
+          ${v.company.map(cp => `<span class="pill-attr">👥 ${esc(cp)}</span>`).join("")}
+          ${v.vibe.map(vb => `<span class="pill-attr">✨ ${esc(vb)}</span>`).join("")}
+          <span class="pill-attr">📍 ${esc(v.neighborhood)}</span>
+        </div>
+      </div>
+
+      <div class="detail-section-box">
+        <strong style="font-size:13px;display:block;margin-bottom:4px;color:var(--black);">🍽️ Cardápio em Destaque</strong>
+        ${menuRows}
+      </div>
+
+      <div class="route-box">
+        <div class="route-box-top">
+          <strong style="font-size:13px;color:#016963;">🗺️ Rota &amp; Localização no Google Maps</strong>
+          <span class="route-badge">~${v.km.toFixed(1).replace(".", ",")} km</span>
+        </div>
+        <div class="route-address">📍 ${esc(v.address)}</div>
+        <p class="route-tip">Partida: <strong>${esc(data.user.origin)}</strong></p>
+        <div class="route-actions">
+          <a class="btn-maps" href="${mapsRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Abrir Rota no Google Maps</a>
+          <a class="btn-soft" style="text-decoration:none;display:inline-flex;align-items:center;" href="${mapsSearchUrl}" target="_blank" rel="noopener noreferrer">📌 Ver no Mapa</a>
+          <button type="button" class="btn-soft" onclick="copyAddress('${safeAddrAttr}')">Copiar Endereço</button>
+        </div>
+      </div>
+    `;
+  } else if (activeDetailTab === "cardapio") {
+    tabContent = `
+      <div class="detail-section-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong style="font-size:13.5px;color:var(--black);">🍽️ Itens e Valores Referenciais</strong>
+          <span class="pill-price">Média ~R$ ${v.price}/pessoa</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 8px 0;">Sugestões populares do local para planejar seu pedido e dividir a conta com tranquilidade.</p>
+        ${menuRows}
+      </div>
+      ${v.coupon ? `
+        <div class="detail-section-box" style="background:#FFF5F8;border-color:#F7C2D3;">
+          <strong style="font-size:13px;color:var(--pink);">🎟️ Cupom Disponível: ${esc(v.coupon)}</strong>
+          <div style="font-size:12px;color:var(--text);margin-top:3px;">Apresente ou informe o código ao solicitar a conta no estabelecimento parceiro.</div>
+        </div>
+      ` : ""}
+    `;
+  } else if (activeDetailTab === "avaliacoes") {
+    tabContent = `
+      <div class="detail-section-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13.5px;color:var(--black);">⭐ Avaliações da Comunidade (${allRev.length})</strong>
+          <span class="pill-price">Média ★ ${v.rating.toFixed(1).replace(".", ",")}</span>
+        </div>
+        ${reviewsHtml}
+      </div>
+
+      <form class="detail-section-box" onsubmit="submitVenueReview(event, '${v.id}')">
+        <strong style="font-size:13px;display:block;margin-bottom:8px;color:var(--black);">✍️ Deixar sua Avaliação</strong>
+        <div class="field">
+          <label for="revScoreSelect">Nota</label>
+          <select id="revScoreSelect" class="ctrl" style="background:var(--white);">
+            <option value="★ 5,0">★ 5,0 — Excelente</option>
+            <option value="★ 4,8">★ 4,8 — Muito bom</option>
+            <option value="★ 4,5">★ 4,5 — Recomendo</option>
+            <option value="★ 4,0">★ 4,0 — Bom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="revCommentInput">Seu comentário</label>
+          <input id="revCommentInput" type="text" class="ctrl" style="background:var(--white);" placeholder="Como foi o atendimento, ambiente ou prato?" required />
+        </div>
+        <button type="submit" class="btn-pink">Publicar Avaliação</button>
+      </form>
+    `;
+  } else if (activeDetailTab === "rota") {
+    tabContent = `
+      <div class="route-box">
+        <div class="route-box-top">
+          <strong style="font-size:13.5px;color:#016963;">🗺️ Endereço Completo &amp; Rota Google Maps</strong>
+          <span class="route-badge">~${v.km.toFixed(1).replace(".", ",")} km</span>
+        </div>
+        <div class="route-address">📍 ${esc(v.address)}</div>
+        <div style="font-size:12px;color:var(--text);margin-bottom:4px;"><strong>Cidade / Bairro:</strong> ${esc(v.city)} · ${esc(v.neighborhood)}</div>
+        <div style="font-size:12px;color:var(--text);margin-bottom:8px;"><strong>Horário:</strong> ${esc(v.hours)} · <strong>${esc(v.status)}</strong></div>
+        <p class="route-tip">Ponto de partida no seu perfil: <strong>${esc(data.user.origin)}</strong></p>
+        <div class="route-actions">
+          <a class="btn-maps" href="${mapsRouteUrl}" target="_blank" rel="noopener noreferrer">🧭 Abrir Rota no Google Maps</a>
+          <a class="btn-soft" style="text-decoration:none;display:inline-flex;align-items:center;" href="${mapsSearchUrl}" target="_blank" rel="noopener noreferrer">📌 Ver no Mapa</a>
+          <button type="button" class="btn-soft" onclick="copyAddress('${safeAddrAttr}')">Copiar Endereço</button>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("dTitle").textContent = v.name;
+  document.getElementById("dBody").innerHTML = `
+    <img src="${v.img}" alt="${esc(v.name)}" style="width:100%;height:185px;object-fit:cover;border-radius:16px;margin-bottom:12px;" />
+
+    <div class="venue-showcase">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <span class="pill-price">★ ${v.rating.toFixed(1).replace(".", ",")} · ~R$ ${v.price}/pessoa</span>
+        <span class="route-badge">${esc(v.status)}</span>
+      </div>
+      <div style="font-size:12.5px;font-weight:800;color:var(--black);margin-bottom:4px;">${esc(v.category)} · ${esc(v.city)} (${esc(v.neighborhood)}) · ${v.km.toFixed(1).replace(".", ",")} km</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;">🕒 ${esc(v.hours)} ${v.coupon ? `· 🎟️ Cupom <strong>${esc(v.coupon)}</strong>` : ""}</div>
+    </div>
+
+    <div class="detail-tabs-bar">
+      <button type="button" class="dtab-btn ${activeDetailTab === "visao" ? "active" : ""}" onclick="openDetail('${v.id}', 'visao')">Visão Geral</button>
+      <button type="button" class="dtab-btn ${activeDetailTab === "cardapio" ? "active" : ""}" onclick="openDetail('${v.id}', 'cardapio')">Cardápio</button>
+      <button type="button" class="dtab-btn ${activeDetailTab === "avaliacoes" ? "active" : ""}" onclick="openDetail('${v.id}', 'avaliacoes')">Avaliações (${allRev.length})</button>
+      <button type="button" class="dtab-btn ${activeDetailTab === "rota" ? "active" : ""}" onclick="openDetail('${v.id}', 'rota')">Rota &amp; Mapa</button>
+    </div>
+
+    ${tabContent}
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn-soft" style="flex:1;" onclick="toggleFav('${v.id}'); openDetail('${v.id}', '${activeDetailTab}')">${fav ? "♥ Salvo" : "♡ Salvar"}</button>
+      <button type="button" class="btn-chat-cta" style="flex:1;justify-content:center;" onclick="sendPlaceChat('${v.id}'); closeModal('detailModal')">💬 Enviar no Chat</button>
+    </div>
+  `;
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function submitVenueReview(e, venueId) {
+  e.preventDefault();
+  const score = document.getElementById("revScoreSelect").value;
+  const comment = document.getElementById("revCommentInput").value.trim();
+  if (!comment) return;
+  if (!data.customReviews[venueId]) data.customReviews[venueId] = [];
+  data.customReviews[venueId].unshift({
+    author: data.user.name || "Jeremias",
+    score,
+    comment
+  });
+  data.reviews += 1;
+  saveData();
+  updateStats();
+  openDetail(venueId, "avaliacoes");
+  toast("Avaliação publicada!");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+// MATCH
+function pickMatch(key, btn) {
+  data.match[key] = btn.dataset.val;
+  saveData();
+  const map = { company: "chipsCompany", budget: "chipsBudget", vibe: "chipsVibe" };
+  document.querySelectorAll(`#${map[key]} .opt-chip`).forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderMatch();
+}
+
+function syncMatchChipsUI() {
+  const map = { company: "chipsCompany", budget: "chipsBudget", vibe: "chipsVibe" };
+  Object.keys(map).forEach(k => {
+    document.querySelectorAll(`#${map[k]} .opt-chip`).forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.val === data.match[k]);
+    });
+  });
+}
+
+function matchedArr() {
+  return VENUES.filter(v => {
+    const okCity = data.city === "Todas" || v.city === data.city;
+    const okC = data.match.company === "Qualquer companhia" || v.company.includes(data.match.company);
+    const okB = data.match.budget === "Todos" || v.tier === data.match.budget;
+    const okV = data.match.vibe === "Qualquer clima" || v.vibe.includes(data.match.vibe);
+    return okCity && okC && okB && okV;
+  });
+}
+
+function renderMatch() {
+  syncMatchChipsUI();
+  const arr = matchedArr();
+  document.getElementById("matchCount").textContent = arr.length;
+  const el = document.getElementById("matchList");
+  if (!arr.length) {
+    el.innerHTML = `<div class="panel" style="text-align:center;"><p style="margin:0;font-weight:800;">Nenhum local bateu com essa combinação exata. Tente sortear no grupo ou ampliar um filtro!</p></div>`;
+    return;
+  }
+  el.innerHTML = arr.map(placeCardHTML).join("");
+}
+
+function drawMatch() {
+  const pool = matchedArr().length ? matchedArr() : VENUES;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  data.shared += 1;
+  saveData();
+  updateStats();
+  document.getElementById("drawBox").innerHTML = `
+    <div class="panel" style="margin:0;padding:12px;">
+      <div style="font-size:11px;font-weight:900;color:var(--pink);">SORTEIO DO ROLÊ</div>
+      <div style="font-size:16px;font-weight:900;margin:2px 0;">${esc(pick.name)} · ★ ${pick.rating.toFixed(1).replace(".", ",")}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${esc(pick.city)} (${esc(pick.neighborhood)}) · R$ ${pick.price}/pessoa</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-chat-cta" onclick="sendPlaceChat('${pick.id}')">💬 Mandar no Chat</button>
+        <a class="btn-maps" href="${getGoogleMapsRouteUrl(pick)}" target="_blank" rel="noopener noreferrer">🧭 Rota Maps</a>
+      </div>
+    </div>
+  `;
+}
+
+function sendMatchToChat() {
+  const top = matchedArr().slice(0, 3);
+  if (!top.length) {
+    toast("Sem resultados para enviar no momento.");
+    return;
+  }
+  const tKey = data.activeThread || "turma";
+  if (!data.threads[tKey]) data.threads[tKey] = [];
+  const now = new Date().toTimeString().slice(0, 5);
+  const sender = data.user.nickname || data.user.name;
+  data.threads[tKey].push({
+    who: `${sender} (Match)`,
+    hour: now,
+    text: `Match (${data.match.company} · ${data.match.budget} · ${data.match.vibe}): ${top.map(x => `${x.name} (R$ ${x.price}/pessoa)`).join(", ")}`
+  });
+  data.shared += 1;
+  saveData();
+  updateStats();
+  openTab("chat");
+  toast("Lista enviada para o Chat!");
+}
+
+// CHAT (TURMA + CONVERSAS INDIVIDUAIS)
+function selectChatThread(threadKey) {
+  data.activeThread = threadKey;
+  if (!data.threads[threadKey]) {
+    data.threads[threadKey] = JSON.parse(JSON.stringify(DEFAULT_THREADS[threadKey] || []));
+  }
+  saveData();
+  renderChat();
+}
+
+function sendPlaceChat(id) {
+  const v = VENUES.find(x => x.id === id);
+  if (!v) return;
+  const tKey = data.activeThread || "turma";
+  if (!data.threads[tKey]) data.threads[tKey] = [];
+  const now = new Date().toTimeString().slice(0, 5);
+  const sender = data.user.nickname || data.user.name;
+  data.threads[tKey].push({
+    who: sender,
+    hour: now,
+    text: `Olha essa opção em ${v.city}: ${v.name} (R$ ${v.price}/pessoa · ★ ${v.rating.toFixed(1).replace(".", ",")}).`,
+    placeBox: {
+      id: v.id,
+      name: v.name,
+      sub: `${v.category} · ${v.city} (${v.neighborhood}) · R$ ${v.price}/pessoa${v.coupon ? " · Cupom " + v.coupon : ""}`,
+      mapsUrl: getGoogleMapsRouteUrl(v)
+    }
+  });
+  data.shared += 1;
+  saveData();
+  updateStats();
+  openTab("chat");
+  toast(`${v.name} enviado no Chat!`);
+}
+
+function insertQuickPhrase(phrase) {
+  const inp = document.getElementById("chatInput");
+  inp.value = phrase;
+  inp.focus();
+}
+
+function shareFeaturedPlaceToChat() {
+  sendPlaceChat("cafe-da-praca");
+}
+
+function postChat(e) {
+  e.preventDefault();
+  const inp = document.getElementById("chatInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const tKey = data.activeThread || "turma";
+  if (!data.threads[tKey]) data.threads[tKey] = [];
+  const sender = data.user.nickname || data.user.name;
+  data.threads[tKey].push({ who: sender, hour: new Date().toTimeString().slice(0, 5), text: txt });
+  inp.value = "";
+  saveData();
+  renderChat();
+}
+
+function resetCurrentChatThread() {
+  const tKey = data.activeThread || "turma";
+  data.threads[tKey] = JSON.parse(JSON.stringify(DEFAULT_THREADS[tKey] || []));
+  saveData();
+  renderChat();
+  toast("Conversa reiniciada.");
+}
+
+function renderChat() {
+  const tKey = data.activeThread || "turma";
+  const meta = CONTACTS_META[tKey] || CONTACTS_META.turma;
+  const list = data.threads[tKey] || [];
+
+  document.getElementById("chatThreadTitle").textContent = meta.title;
+  document.getElementById("chatThreadBadge").textContent = meta.badge;
+  document.getElementById("chatThreadSub").textContent = meta.sub;
+  document.getElementById("chatContextBanner").innerHTML = `<span>${meta.banner}</span>`;
+
+  document.querySelectorAll("#chatContactsBar .contact-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.thread === tKey);
+  });
+
+  const feed = document.getElementById("chatFeed");
+  feed.innerHTML = list.map(m => {
+    const me = m.who.startsWith(data.user.name) || (data.user.nickname && m.who.startsWith(data.user.nickname));
+    const avText = me ? data.user.avatar : initialsFromName(m.who);
+    const placeCard = m.placeBox ? `
+      <div class="msg-place-card">
+        <div class="msg-place-title">📍 ${esc(m.placeBox.name)}</div>
+        <div class="msg-place-meta">${esc(m.placeBox.sub)}</div>
+        <div class="msg-place-btns">
+          ${m.placeBox.id ? `<button type="button" class="btn-soft" style="padding:6px 11px;font-size:11.5px;" onclick="openDetail('${esc(m.placeBox.id)}', 'visao')">Detalhes</button>` : ""}
+          ${m.placeBox.mapsUrl ? `<a class="btn-maps" style="padding:6px 11px;font-size:11.5px;" href="${esc(m.placeBox.mapsUrl)}" target="_blank" rel="noopener noreferrer">🧭 Rota Maps</a>` : ""}
+        </div>
+      </div>
+    ` : "";
+
+    return `
+      <div class="msg-row ${me ? "me" : ""}">
+        <div class="msg-av">${esc(avText)}</div>
+        <div class="msg-card">
+          <div class="msg-who">${esc(m.who)}</div>
+          <div>${esc(m.text)}</div>
+          ${placeCard}
+          <div class="msg-hour">${esc(m.hour)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  feed.scrollTop = feed.scrollHeight;
+}
+
+// COUPONS & SAVED
+function renderCoupons() {
+  document.getElementById("couponsList").innerHTML = COUPONS.map(c => `
+    <div class="coupon-item">
+      <div>
+        <span class="coupon-code">${esc(c.code)}</span>
+        <div style="font-size:15px;font-weight:900;color:var(--black);">${esc(c.place)}</div>
+        <div style="font-size:13px;margin:2px 0;">${esc(c.benefit)}</div>
+        <div style="font-size:11.5px;color:var(--muted);">${esc(c.exp)}</div>
+      </div>
+      <button type="button" class="btn-soft" onclick="copyCode('${esc(c.code)}')">Copiar</button>
+    </div>
+  `).join("");
+}
+
+function copyCode(code) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {});
+  toast(`Cupom ${code} copiado!`);
+}
+
+function renderSaved() {
+  const list = VENUES.filter(v => data.favorites.includes(v.id));
+  const box = document.getElementById("savedList");
+  if (!list.length) {
+    box.innerHTML = `<div class="panel" style="text-align:center;"><p style="margin:0 0 10px 0;font-weight:800;">Nenhum lugar salvo ainda.</p><button type="button" class="btn-pink" style="width:auto;padding:9px 18px;" onclick="openTab('explorar')">Explorar lugares</button></div>`;
+    return;
+  }
+  box.innerHTML = list.map(placeCardHTML).join("");
+}
+
+// PROFILE & BIZ
+function chooseAvatar(av, btn) {
+  data.user.avatar = av;
+  document.querySelectorAll("#avatarPicker .av-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function fillProfileForm() {
+  document.getElementById("inName").value = data.user.name;
+  document.getElementById("inNickname").value = data.user.nickname || data.user.name;
+  document.getElementById("inCity").value = data.user.city;
+  document.getElementById("inOrigin").value = data.user.origin || "Centro, Guaratinguetá - SP";
+  document.getElementById("inBio").value = data.user.bio;
+  document.getElementById("inBudget").value = data.user.budget;
+  document.getElementById("inCompany").value = data.user.company;
+  document.getElementById("inVibe").value = data.user.vibe || "Qualquer clima";
+  document.getElementById("prefCoupons").checked = !!data.user.prefs.coupons;
+  document.getElementById("prefMaps").checked = !!data.user.prefs.maps;
+  document.getElementById("prefGroup").checked = !!data.user.prefs.group;
+  document.querySelectorAll("#avatarPicker .av-btn").forEach(b => b.classList.toggle("active", b.dataset.av === data.user.avatar));
+  document.querySelectorAll("#favCatBox .opt-chip").forEach(c => c.classList.toggle("active", data.user.favs.includes(c.dataset.fcat)));
+  updateStats();
+}
+
+function saveProfile(e) {
+  e.preventDefault();
+  data.user.name = document.getElementById("inName").value.trim() || "Jeremias";
+  data.user.nickname = document.getElementById("inNickname").value.trim() || data.user.name;
+  data.user.city = document.getElementById("inCity").value;
+  data.user.origin = document.getElementById("inOrigin").value;
+  data.user.bio = document.getElementById("inBio").value.trim() || "Explorando o melhor de Guará & Aparecida ✨";
+  data.user.budget = document.getElementById("inBudget").value;
+  data.user.company = document.getElementById("inCompany").value;
+  data.user.vibe = document.getElementById("inVibe").value;
+  data.user.favs = Array.from(document.querySelectorAll("#favCatBox .opt-chip.active")).map(c => c.dataset.fcat);
+  data.user.prefs = {
+    coupons: document.getElementById("prefCoupons").checked,
+    maps: document.getElementById("prefMaps").checked,
+    group: document.getElementById("prefGroup").checked
+  };
+  saveData();
+  syncLabels();
+  renderExplore();
+  renderChat();
+  toast("Perfil personalizado salvo com sucesso!");
+}
+
+function applyProfilePrefsToMatch() {
+  const budgetMap = {
+    "Flexível (Todos)": "Todos",
+    "Econômico (até R$ 35)": "Econômico",
+    "Moderado (R$ 35–75)": "Moderado",
+    "Especial (+R$ 75)": "Especial"
+  };
+  data.match = {
+    company: data.user.company || "Qualquer companhia",
+    budget: budgetMap[data.user.budget] || "Todos",
+    vibe: data.user.vibe || "Qualquer clima"
+  };
+  if (data.user.city && data.user.city !== "Guará & Aparecida") {
+    data.city = data.user.city;
+  }
+  saveData();
+  syncLabels();
+  openTab("match");
+  toast("Preferências aplicadas no Match!");
+}
+
+function resetProfile() {
+  data.user = JSON.parse(JSON.stringify(DEFAULT_DATA.user));
+  saveData();
+  fillProfileForm();
+  syncLabels();
+  renderExplore();
+  renderChat();
+  toast("Perfil restaurado ao padrão.");
+}
+
+function openBizSub(key, btn) {
+  document.querySelectorAll(".subnav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["planos", "pesquisa", "financeiro", "socios"].forEach(k => {
+    document.getElementById("biz-" + k).style.display = (k === key) ? "block" : "none";
+  });
+}
+
+let pending = { name: "", price: "" };
+
+function setPlan(name, price) {
+  data.user.plan = name;
+  data.user.planPrice = price;
+  saveData();
+  syncLabels();
+  toast(`${name} ativado!`);
+}
+
+function openPay(name, price) {
+  pending = { name, price };
+  document.getElementById("pTitle").textContent = name;
+  document.getElementById("pDesc").textContent = `Valor: ${price} · Where Up (Guaratinguetá & Aparecida).`;
+  document.getElementById("payModal").classList.add("open");
+}
+
+function confirmPay(e) {
+  e.preventDefault();
+  data.user.plan = pending.name;
+  data.user.planPrice = pending.price;
+  saveData();
+  syncLabels();
+  closeModal("payModal");
+  toast(`${pending.name} confirmado!`);
+}
+
+function updateStats() {
+  document.getElementById("stFav").textContent = data.favorites.length;
+  document.getElementById("stCoup").textContent = COUPONS.length;
+  document.getElementById("stShared").textContent = data.shared;
+  document.getElementById("stRev").textContent = data.reviews;
+}
+
+function syncLabels() {
+  document.getElementById("loginScreen").classList.toggle("hidden", !!data.loggedIn);
+  document.getElementById("topAvatar").textContent = data.user.avatar;
+  document.getElementById("topUserName").textContent = data.user.name;
+  document.getElementById("topCityLabel").textContent = data.city === "Todas" ? "Todas" : data.city;
+  document.getElementById("heroHello").textContent = `Olá, ${data.user.name}!`;
+  document.getElementById("profAvatar").textContent = data.user.avatar;
+  document.getElementById("profName").textContent = data.user.name;
+  document.getElementById("profBio").textContent = data.user.bio;
+  document.getElementById("profPlanTag").textContent = `Plano ${data.user.plan} Ativo (${data.user.planPrice})`;
+
+  const sumCity = document.getElementById("sumCity");
+  const sumCompany = document.getElementById("sumCompany");
+  const sumBudget = document.getElementById("sumBudget");
+  const sumVibe = document.getElementById("sumVibe");
+  const sumFavs = document.getElementById("sumFavs");
+
+  if (sumCity) sumCity.textContent = `📍 ${data.user.city}`;
+  if (sumCompany) sumCompany.textContent = `👥 ${data.user.company}`;
+  if (sumBudget) sumBudget.textContent = `💰 ${data.user.budget}`;
+  if (sumVibe) sumVibe.textContent = `✨ ${data.user.vibe || "Qualquer clima"}`;
+  if (sumFavs) sumFavs.textContent = `❤️ ${data.user.favs && data.user.favs.length ? data.user.favs.join(" · ") : "Todos"}`;
+
+  updateStats();
+}
+
+function syncAll() {
+  syncLabels();
+  renderExplore();
+  renderMatch();
+  renderChat();
+  renderCoupons();
+  renderSaved();
+  fillProfileForm();
+}
+
+syncAll();
+</script>
+</body>
+</html>
