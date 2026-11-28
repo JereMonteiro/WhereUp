@@ -4198,6 +4198,11 @@ function syncAll() {
 }
 
 syncAll();
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/WhereUp/sw.js", { scope: "/WhereUp/" }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
