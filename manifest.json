@@ -7,7 +7,7 @@
   "scope": "/WhereUp/",
   "display": "standalone",
   "background_color": "#FFF8F3",
-  "theme_color": "#E83E73",
+  "theme_color": "#02A39B",
   "icons": [
     {
       "src": "logo.png",
