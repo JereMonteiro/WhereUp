@@ -1849,7 +1849,7 @@
 
       <div class="hero-btns">
         <button type="button" class="btn-chat-cta" onclick="openTab('chat')">💬 Abrir Chat (Turma &amp; Pessoas)</button>
-        <button type="button" class="btn-plan-cta" onclick="goToBusinessSection()">📊 Planos, Valores &amp; Plano de Negócio</button>
+        <button type="button" class="btn-plan-cta" onclick="goToBusinessSection()">👥 Conheça os Sócios &amp; Equipe</button>
       </div>
 
       <div class="search-row">
@@ -2224,171 +2224,27 @@
       </form>
     </div>
 
-    <!-- PLANOS, VALORES & PLANO DE NEGÓCIO -->
-    <div class="panel" id="businessSection">
-      <h2 class="sec-title">Tabela Oficial de Preços, Planos &amp; Plano de Negócio</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:3px 0 0 0;">Where Up · Sociedade Empresária Limitada (LTDA) · Guaratinguetá-SP · whereup@gmail.com</p>
+   <!-- SÓCIOS & EQUIPE -->
+<div class="panel" id="businessSection">
+  <h2 class="sec-title">Sócios &amp; Equipe Where Up</h2>
+  <p style="font-size:12.5px;color:var(--muted);margin:3px 0 12px 0;">Onde começa o lugar ideal · Guaratinguetá e Aparecida-SP</p>
 
-      <div class="subnav-pills">
-        <button type="button" class="subnav-btn active" onclick="openBizSub('planos', this)">Planos &amp; Valores</button>
-        <button type="button" class="subnav-btn" onclick="openBizSub('pesquisa', this)">Pesquisa &amp; Mercado</button>
-        <button type="button" class="subnav-btn" onclick="openBizSub('financeiro', this)">Financeiro (6 Meses)</button>
-        <button type="button" class="subnav-btn" onclick="openBizSub('socios', this)">Sócios &amp; SWOT</button>
-      </div>
+  <p style="font-size:13px;line-height:1.5;margin:0 0 12px 0;">
+    O <strong>Where Up</strong> nasceu da união de cinco sócios comprometidos em facilitar a escolha de onde ir na região, conectando pessoas, roteiros e experiências reais com praticidade e confiança.
+  </p>
 
-      <div id="biz-planos">
-        <div class="plan-grid">
-          <div class="plan-card">
-            <div>
-              <span class="pill-attr">B2C · Usuário</span>
-              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Plano Gratuito</h3>
-              <div class="plan-price">R$ 0,00</div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Acesso essencial gratuito em Guaratinguetá e Aparecida, filtros, favoritos, chat e cupons.</p>
-            </div>
-            <button type="button" class="btn-soft" onclick="setPlan('Gratuito', 'R$ 0,00')">Ativar Gratuito</button>
-          </div>
+  <p style="font-size:12.5px;margin:0 0 12px 0;">
+    <strong>Valores da equipe:</strong> Conexão Humana · Qualidade e Confiabilidade · Personalização · Privacidade · Compromisso.
+  </p>
 
-          <div class="plan-card hot">
-            <div>
-              <span class="pill-price">B2C · Usuário</span>
-              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Premium Mensal</h3>
-              <div class="plan-price">R$ 9,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Recursos adicionais para usuários (faixa de R$ 6 a R$ 10 escolhida na pesquisa).</p>
-            </div>
-            <button type="button" class="btn-pink" onclick="openPay('Premium Mensal', 'R$ 9,90/mês')">Assinar R$ 9,90/mês</button>
-          </div>
-
-          <div class="plan-card">
-            <div>
-              <span class="pill-attr">B2B · Estabelecimento</span>
-              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Pro</h3>
-              <div class="plan-price">R$ 39,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Divulgação comercial, perfil completo e campanhas com estabelecimentos locais.</p>
-            </div>
-            <button type="button" class="btn-teal" onclick="openPay('Estabelecimentos Pro', 'R$ 39,90/mês')">Contratar R$ 39,90/mês</button>
-          </div>
-
-          <div class="plan-card">
-            <div>
-              <span class="pill-price">B2B · Estabelecimento</span>
-              <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Destaque</h3>
-              <div class="plan-price">R$ 59,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Destaque ampliado, visibilidade regional e ações promocionais em períodos específicos.</p>
-            </div>
-            <button type="button" class="btn-pink" onclick="openPay('Estabelecimentos Destaque', 'R$ 59,90/mês')">Contratar R$ 59,90/mês</button>
-          </div>
-        </div>
-
-        <div class="plan-card" style="margin-top:12px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <div>
-              <span class="pill-attr">B2B · Avulsa</span>
-              <h3 style="margin:4px 0 2px 0;font-size:15px;font-weight:900;">Campanhas Publicitárias Avulsas</h3>
-              <p style="font-size:12px;color:var(--muted);margin:0;">Ação promocional pontual sem assinatura mensal · <strong>R$ 60,00/contratação</strong>.</p>
-            </div>
-            <button type="button" class="btn-teal" style="width:auto;padding:9px 16px;" onclick="openPay('Campanha Publicitária Avulsa', 'R$ 60,00/contratação')">Contratar R$ 60,00</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="biz-pesquisa" style="display:none;">
-        <p style="font-size:12.5px;margin-top:0;">
-          Pesquisa exploratória (10 a 24 de agosto de 2026) com 33 respostas (32 participantes citados na etapa de coleta), quando o projeto ainda se chamava <em>Date</em> e evoluiu para <strong>Where Up</strong> em <strong>Guaratinguetá e Aparecida</strong> (em vez de Campinas), público de 18 a 40 anos e meta de 20 a 50 estabelecimentos verificados.
-        </p>
-        <div class="tbl-wrap">
-          <table class="info-tbl">
-            <thead><tr><th>Dado / Indicador</th><th>Resultado</th></tr></thead>
-            <tbody>
-              <tr><td>Idade de 18 a 21 anos</td><td><strong>75,8%</strong></td></tr>
-              <tr><td>Saem com amigos / com familiares</td><td><strong>45,5%</strong> (amigos) · <strong>36,4%</strong> (familiares)</td></tr>
-              <tr><td>Restaurantes como lugar preferido / uso amigos e família</td><td><strong>24,2%</strong> preferido · <strong>27,3%</strong> amigos · <strong>24,2%</strong> família</td></tr>
-              <tr><td>Valorizam qualidade, preço e ambiente</td><td><strong>42,4%</strong> qualidade · <strong>24,2%</strong> preço · <strong>21,2%</strong> ambiente</td></tr>
-              <tr><td>Usariam o app / preferência compartilhada</td><td><strong>78,8%</strong> usariam · <strong>69,7%</strong> compartilhada</td></tr>
-              <tr><td>Disposição a pagar / faixa R$ 6–10</td><td><strong>72,7%</strong> talvez (<strong>36,4%</strong> R$ 6–10) · <strong>30,3%</strong> não pagariam</td></tr>
-              <tr><td>Internet no Brasil (IBGE 2025) e Alimentação fora (Abrasel 2025)</td><td><strong>90,5%</strong> (~168,7 mi; &gt;96% entre 20–39 anos) · <strong>~R$ 495 bi</strong></td></tr>
-              <tr><td>Estabelecimentos (jul/2026)</td><td><strong>42%</strong> lucro · <strong>37%</strong> equilíbrio · <strong>20%</strong> prejuízo</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="biz-financeiro" style="display:none;">
-        <p style="font-size:12.5px;margin-top:0;">
-          <strong>Mês 0 (Investimento Inicial):</strong> R$ 45.269,47 · <strong>Capital de Giro (Meses 1–6):</strong> R$ 32.418,59 (inclui R$ 11.557,32 de financiamentos) · <strong>Capital Total Necessário:</strong> <strong>R$ 77.688,06</strong> (com +10% no capital de giro: <strong>R$ 80.929,92</strong>).
-        </p>
-        <div class="tbl-wrap">
-          <table class="info-tbl">
-            <thead><tr><th>Categoria (Mês 0)</th><th>Valor</th></tr></thead>
-            <tbody>
-              <tr><td>Tecnologia e equipamentos</td><td>R$ 25.140,31</td></tr>
-              <tr><td>Instalações e adequações</td><td>R$ 5.984,05</td></tr>
-              <tr><td>Legalização e lançamento</td><td>R$ 5.550,00</td></tr>
-              <tr><td>Mobiliário</td><td>R$ 4.910,90</td></tr>
-              <tr><td>Copa e materiais</td><td>R$ 2.574,21</td></tr>
-              <tr><td>Marketing inicial</td><td>R$ 1.110,00</td></tr>
-              <tr><td><strong>Total Mês 0</strong></td><td><strong>R$ 45.269,47</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="tbl-wrap">
-          <table class="info-tbl">
-            <thead><tr><th>Mês</th><th>Despesas</th><th>Receitas</th><th>Saldo</th><th>Acumulado</th><th>Reserva</th></tr></thead>
-            <tbody>
-              <tr><td>Mês 1</td><td>R$ 6.780,94</td><td>R$ 129,30</td><td>-R$ 6.651,64</td><td>R$ 6.651,64</td><td>R$ 25.766,95</td></tr>
-              <tr><td>Mês 2</td><td>R$ 7.068,70</td><td>R$ 726,60</td><td>-R$ 6.342,10</td><td>R$ 12.993,74</td><td>R$ 19.424,85</td></tr>
-              <tr><td>Mês 3</td><td>R$ 7.469,54</td><td>R$ 2.051,60</td><td>-R$ 5.417,94</td><td>R$ 18.411,68</td><td>R$ 14.006,91</td></tr>
-              <tr><td>Mês 4</td><td>R$ 10.446,60</td><td>R$ 4.016,50</td><td>-R$ 6.430,10</td><td>R$ 24.841,78</td><td>R$ 7.576,81</td></tr>
-              <tr><td>Mês 5</td><td>R$ 11.064,49</td><td>R$ 6.598,60</td><td>-R$ 4.465,89</td><td>R$ 29.307,67</td><td>R$ 3.110,92</td></tr>
-              <tr><td>Mês 6</td><td>R$ 11.724,42</td><td>R$ 8.613,50</td><td>-R$ 3.110,92</td><td>R$ 32.418,59</td><td>R$ 0,00</td></tr>
-              <tr><td><strong>Total 6M</strong></td><td><strong>R$ 54.554,69</strong></td><td><strong>R$ 22.136,10</strong></td><td><strong>-R$ 32.418,59</strong></td><td><strong>R$ 32.418,59</strong></td><td><strong>R$ 0,00</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="biz-socios" style="display:none;">
-        <p style="font-size:12.5px;margin-top:0;">
-          <strong>Valores:</strong> Conexão Humana · Qualidade e Confiabilidade · Personalização · Privacidade · Compromisso.
-        </p>
-        <div class="partners-grid">
-          <div class="partner-box"><strong>Julia</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Recursos Humanos (RH)</div></div>
-          <div class="partner-box"><strong>Miguel</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Comercial</div></div>
-          <div class="partner-box"><strong>Luiza</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Marketing</div></div>
-          <div class="partner-box"><strong>Rayssa</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Tecnologia</div></div>
-          <div class="partner-box"><strong>Jeremias</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Financeiro</div></div>
-        </div>
-        <div class="swot-2x2">
-          <div class="swot-cell">
-            <h5 style="color:#016963;">Forças (S)</h5>
-            <ul>
-              <li>Recomendações personalizadas por contexto, companhia, orçamento e ocasião.</li>
-              <li>Versatilidade, equipe multidisciplinar e implantação regional gradual.</li>
-            </ul>
-          </div>
-          <div class="swot-cell">
-            <h5 style="color:#C82B5C;">Fraquezas (W)</h5>
-            <ul>
-              <li>Fase inicial de desenvolvimento e validação sem histórico real de retenção.</li>
-              <li>Equipe inicial reduzida e dependência da rede de parceiros.</li>
-            </ul>
-          </div>
-          <div class="swot-cell">
-            <h5 style="color:#016963;">Oportunidades (O)</h5>
-            <ul>
-              <li>Boa receptividade na pesquisa, alto uso mobile e turismo/gastronomia locais.</li>
-              <li>Parcerias com QR Codes e expansão no Vale do Paraíba.</li>
-            </ul>
-          </div>
-          <div class="swot-cell">
-            <h5 style="color:#C82B5C;">Ameaças (T)</h5>
-            <ul>
-              <li>Concorrência (Google Maps, Duo Gourmet, Primeira) e sazonalidade do turismo.</li>
-              <li>Oscilações econômicas e restrições financeiras de estabelecimentos.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="partners-grid">
+    <div class="partner-box"><strong>Julia</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Recursos Humanos (RH)</div></div>
+    <div class="partner-box"><strong>Miguel</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Comercial</div></div>
+    <div class="partner-box"><strong>Luiza</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Marketing</div></div>
+    <div class="partner-box"><strong>Rayssa</strong><div style="font-size:11.5px;color:var(--muted);">Diretora de Tecnologia</div></div>
+    <div class="partner-box"><strong>Jeremias</strong><div style="font-size:11.5px;color:var(--muted);">Diretor Financeiro</div></div>
+  </div>
+</div>
   </section>
 
 </main>
