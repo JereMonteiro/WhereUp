@@ -1849,7 +1849,7 @@
 
       <div class="hero-btns">
         <button type="button" class="btn-chat-cta" onclick="openTab('chat')">💬 Abrir Chat (Turma &amp; Pessoas)</button>
-        <button type="button" class="btn-plan-cta" onclick="goToBusinessSection()">👥 Conheça os Sócios &amp; Equipe</button>
+        <button type="button" class="btn-plan-cta" onclick="goToBusinessSection()">💎 Planos &amp; Nossa Equipe</button>
       </div>
 
       <div class="search-row">
@@ -2223,7 +2223,64 @@
         <button type="submit" class="btn-teal">💾 Salvar Personalização Completa</button>
       </form>
     </div>
+<!-- PLANOS & VALORES -->
+<div class="panel" id="plansSection">
+  <h2 class="sec-title">Planos &amp; Valores Where Up</h2>
+  <p style="font-size:12.5px;color:var(--muted);margin:3px 0 12px 0;">Opções para usuários e estabelecimentos parceiros em Guaratinguetá e Aparecida-SP</p>
 
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div>
+        <span class="pill-attr">B2C · Usuário</span>
+        <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Plano Gratuito</h3>
+        <div class="plan-price">R$ 0,00</div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Acesso essencial gratuito em Guaratinguetá e Aparecida, filtros, favoritos, chat e cupons.</p>
+      </div>
+      <button type="button" class="btn-soft" onclick="setPlan('Gratuito', 'R$ 0,00')">Ativar Gratuito</button>
+    </div>
+
+    <div class="plan-card hot">
+      <div>
+        <span class="pill-price">B2C · Usuário</span>
+        <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Premium Mensal</h3>
+        <div class="plan-price">R$ 9,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Recursos adicionais para usuários (faixa de R$ 6 a R$ 10 escolhida na pesquisa).</p>
+      </div>
+      <button type="button" class="btn-pink" onclick="openPay('Premium Mensal', 'R$ 9,90/mês')">Assinar R$ 9,90/mês</button>
+    </div>
+
+    <div class="plan-card">
+      <div>
+        <span class="pill-attr">B2B · Estabelecimento</span>
+        <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Pro</h3>
+        <div class="plan-price">R$ 39,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Divulgação comercial, perfil completo e campanhas com estabelecimentos locais.</p>
+      </div>
+      <button type="button" class="btn-teal" onclick="openPay('Estabelecimentos Pro', 'R$ 39,90/mês')">Contratar R$ 39,90/mês</button>
+    </div>
+
+    <div class="plan-card">
+      <div>
+        <span class="pill-price">B2B · Estabelecimento</span>
+        <h3 style="margin:6px 0 4px 0;font-size:16px;font-weight:900;">Estabelecimentos Destaque</h3>
+        <div class="plan-price">R$ 59,90<span style="font-size:12px;color:var(--muted);font-weight:600;">/mês</span></div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Destaque ampliado, visibilidade regional e ações promocionais em períodos específicos.</p>
+      </div>
+      <button type="button" class="btn-pink" onclick="openPay('Estabelecimentos Destaque', 'R$ 59,90/mês')">Contratar R$ 59,90/mês</button>
+    </div>
+  </div>
+
+  <div class="plan-card" style="margin-top:12px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <span class="pill-attr">B2B · Avulsa</span>
+        <h3 style="margin:4px 0 2px 0;font-size:15px;font-weight:900;">Campanhas Publicitárias Avulsas</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0;">Ação promocional pontual sem assinatura mensal · <strong>R$ 60,00/contratação</strong>.</p>
+      </div>
+      <button type="button" class="btn-teal" style="width:auto;padding:9px 16px;" onclick="openPay('Campanha Publicitária Avulsa', 'R$ 60,00/contratação')">Contratar R$ 60,00</button>
+    </div>
+  </div>
+</div>
    <!-- SÓCIOS & EQUIPE -->
 <div class="panel" id="businessSection">
   <h2 class="sec-title">Sócios &amp; Equipe Where Up</h2>
